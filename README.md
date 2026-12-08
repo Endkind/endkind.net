@@ -41,6 +41,14 @@ pnpm dev
 pnpm build
 ```
 
+### Run with Docker
+
+```sh
+docker compose up --build
+```
+
+The site is available at <http://localhost>. Stop it with `Ctrl+C`.
+
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh

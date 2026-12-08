@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+.vscode
+coverage
+dist
+dist-ssr
+node_modules
+*.log
