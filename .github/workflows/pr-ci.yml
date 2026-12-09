@@ -1,0 +1,60 @@
+name: PR CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [format, oxlint, eslint, unit-tests, build, pre-commit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install pre-commit
+        if: matrix.check == 'pre-commit'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pre-commit-venv"
+          "$RUNNER_TEMP/pre-commit-venv/bin/python" -m pip install pre-commit
+
+      - name: Check formatting
+        if: matrix.check == 'format'
+        run: pnpm format:check
+
+      - name: Oxlint
+        if: matrix.check == 'oxlint'
+        run: pnpm exec oxlint .
+
+      - name: ESLint
+        if: matrix.check == 'eslint'
+        run: pnpm exec eslint . --no-cache
+
+      - name: Unit tests
+        if: matrix.check == 'unit-tests'
+        run: pnpm exec vitest run
+
+      - name: Build
+        if: matrix.check == 'build'
+        run: pnpm build
+
+      - name: Run pre-commit on all files
+        if: matrix.check == 'pre-commit'
+        run: $RUNNER_TEMP/pre-commit-venv/bin/pre-commit run --all-files
