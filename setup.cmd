@@ -11,6 +11,7 @@ pip install --upgrade pip
 echo "Installing pre-commit and setting up hooks..."
 pip install pre-commit
 pre-commit install
+IF ERRORLEVEL 1 EXIT /B 1
 
 IF NOT EXIST node_modules (
     echo "Installing dependencies..."
