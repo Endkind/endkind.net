@@ -1,0 +1,7 @@
+{
+  "name": "Pinia",
+  "description": "Intuitive, type safe and flexible Store for Vue.",
+  "website": "https://pinia.vuejs.org/",
+  "repository": "https://github.com/vuejs/pinia",
+  "license": "MIT"
+}

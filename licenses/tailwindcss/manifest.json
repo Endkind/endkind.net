@@ -1,0 +1,7 @@
+{
+  "name": "Tailwind CSS",
+  "description": "A utility-first CSS framework for rapidly building custom user interfaces.",
+  "website": "https://tailwindcss.com/",
+  "repository": "https://github.com/tailwindlabs/tailwindcss",
+  "license": "MIT"
+}
