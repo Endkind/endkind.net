@@ -7,7 +7,7 @@ if (-not (Test-Path ".venv")) {
 }
 
 . .\.venv\Scripts\Activate.ps1
-pip install --upgrade pip
+python -m pip install --upgrade pip
 
 Write-Host "Installing pre-commit and setting up hooks..." -ForegroundColor Yellow
 pip install pre-commit

@@ -6,7 +6,7 @@ IF NOT EXIST .venv (
 )
 
 CALL .venv\Scripts\activate.bat
-pip install --upgrade pip
+python -m pip install --upgrade pip
 
 echo "Installing pre-commit and setting up hooks..."
 pip install pre-commit
