@@ -37,12 +37,24 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+.vite/
+
+# Package manager caches
+.npm/
+.pnpm-store/
 
 # Docker-specific
 .git
 .gitignore
 .dockerignore
+
+# Python
 .venv
-venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 __pycache__/
-*.py[cod]
+__pypackages__/
+*.py[codz]

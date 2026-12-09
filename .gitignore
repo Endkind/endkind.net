@@ -37,3 +37,19 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+.vite/
+
+# Package manager caches
+.npm/
+.pnpm-store/
+
+# Python
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+__pycache__/
+__pypackages__/
+*.py[codz]
