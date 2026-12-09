@@ -1,4 +1,4 @@
-@import "tailwindcss";
-@import "JetBrains_Mono.css";
+@import 'tailwindcss';
+@import 'JetBrains_Mono.css';
 
 @plugin "daisyui";
