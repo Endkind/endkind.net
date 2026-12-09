@@ -8,6 +8,7 @@ repos:
         exclude: (^|/)requirements.*\.txt$
       - id: trailing-whitespace
       - id: check-yaml
+        args: [--allow-multiple-documents]
       - id: check-json
         exclude: (^|/)tsconfig\.(app|node|vitest)\.json$
       - id: check-merge-conflict
