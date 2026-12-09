@@ -17,6 +17,7 @@
     "format:check": "prettier --check --experimental-cli src/"
   },
   "dependencies": {
+    "@heroicons/vue": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "pinia": "^4.0.3",
     "tailwindcss": "^4.3.5",
