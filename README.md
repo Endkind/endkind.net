@@ -9,6 +9,10 @@ The website is built with Vue 3, TypeScript, and Vite. The production build curr
 
 Deployment automation is managed outside this repository; no deployment workflow is configured here.
 
+## Third-Party Licenses
+
+Third-party dependency and bundled-asset licenses are collected in `licenses/`, with one lowercase `snake_case` directory per project or asset. Each directory contains the original `license.txt` and a `manifest.json` with project metadata; the fixed filename makes licenses discoverable for a future generated license page. These repository records are not currently copied into `dist/` or exposed by the production site.
+
 ## Requirements
 
 - Node.js `^22.18.0` or `>=24.12.0`, [pnpm](https://pnpm.io/), and Python 3.
