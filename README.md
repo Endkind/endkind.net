@@ -1,62 +1,42 @@
 # endkind.net
 
-This template should help get you started developing with Vue 3 in Vite.
+The website is built with Vue 3, TypeScript, and Vite. The production build currently displays a temporary rebuild notice; the development route is still a placeholder.
 
-## Recommended IDE Setup
+## Deployment
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Production: <https://www.endkind.net> — built after every release.
+- Main branch: <https://www.endkind.endkind.dev> — built after every push to `main`.
 
-## Recommended Browser Setup
+Deployment automation is managed outside this repository; no deployment workflow is configured here.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Requirements
 
-## Type Support for `.vue` Imports in TS
+- Node.js `^22.18.0` or `>=24.12.0`, [pnpm](https://pnpm.io/), and Python 3.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Repository Setup
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+After cloning the repository, run the setup script for your platform. It creates a Python virtual environment, installs and configures the pre-commit Git hooks, and installs JavaScript dependencies if needed. This setup is required to configure the repository correctly.
 
 ```sh
-pnpm install
+./setup.sh          # Linux/macOS
+./setup.ps1         # PowerShell
+setup.cmd           # Windows Command Prompt
 ```
 
-### Compile and Hot-Reload for Development
+## Development
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Vite prints the local development URL after startup.
 
-```sh
-pnpm build
-```
+## Available Commands
 
-### Run with Docker
+- `pnpm build` — type-check and create a production build in `dist/`.
+- `pnpm type-check` — check Vue and TypeScript types.
+- `pnpm test:unit` — run the unit tests with Vitest. Use `pnpm exec vitest run` for a one-time run.
+- `pnpm lint` — run Oxlint and ESLint with automatic fixes.
+- `pnpm format` — format files under `src/`; use `pnpm format:check` to check formatting.
 
-```sh
-docker compose up --build
-```
-
-The site is available at <http://localhost>. Stop it with `Ctrl+C`.
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+Pull requests are checked for formatting, lint, unit tests, build, and pre-commit hooks by the PR CI workflow.
