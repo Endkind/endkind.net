@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "JetBrains_Mono.css";
+
+@plugin "daisyui";
