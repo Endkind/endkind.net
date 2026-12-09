@@ -4,7 +4,7 @@
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "node",
-  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "postCreateCommand": "./setup.sh",
   "forwardPorts": [5173, 4173],
   "portsAttributes": {
     "5173": {
