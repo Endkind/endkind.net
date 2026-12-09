@@ -15,7 +15,7 @@ Third-party dependency and bundled-asset licenses are collected in `licenses/`, 
 
 ## Requirements
 
-- Node.js `^22.18.0` or `>=24.12.0`, [pnpm](https://pnpm.io/), and Python 3.
+- Node.js 26, [pnpm](https://pnpm.io/) 12, and Python 3.
 
 ## Repository Setup
 
