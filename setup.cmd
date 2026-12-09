@@ -19,7 +19,7 @@ IF ERRORLEVEL 1 EXIT /B 1
 
 IF NOT EXIST node_modules (
     echo "Installing dependencies..."
-    pnpm i
+    CALL pnpm i
     IF ERRORLEVEL 1 EXIT /B 1
 )
 
