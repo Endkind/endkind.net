@@ -2,7 +2,8 @@ import type { RouteLocationRaw, Router } from 'vue-router'
 
 export function resolveNavigationTarget(router: Router, target: RouteLocationRaw) {
   try {
-    return router.resolve(target)
+    const resolved = router.resolve(target)
+    return resolved.matched.length > 0 ? resolved : undefined
   } catch {
     return undefined
   }

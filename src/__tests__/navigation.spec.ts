@@ -31,6 +31,7 @@ const runtimeNavigation = [
 
 const unavailableRouteNavigation = [
   { label: 'Unavailable destination', to: { name: 'not-registered' } },
+  { label: 'Unmatched path', to: '/missing' },
   {
     label: 'Unavailable group',
     children: [{ label: 'Unavailable child', to: { name: 'also-not-registered' } }],
@@ -315,14 +316,16 @@ describe('navigation', () => {
     expect(links[2]?.attributes('href')).toBe('https://example.test/community')
   })
 
-  it('renders unavailable named destinations as inactive without throwing', async () => {
+  it('renders unavailable destinations as inactive without throwing', async () => {
     await router.push('/unavailable-routes')
     await flushPromises()
 
     const drawer = wrapper.find('.drawer-side aside')
     expect(drawer.text()).toContain('Unavailable destination')
+    expect(drawer.text()).toContain('Unmatched path')
     expect(drawer.text()).toContain('Unavailable group')
     expect(drawer.text()).toContain('Unavailable linked group')
+    expect(drawer.find('a[href="/missing"]').exists()).toBe(false)
     expect(drawer.find('a[aria-current="page"]').exists()).toBe(false)
     expect(wrapper.find('.navbar-center [data-active-indicator]').exists()).toBe(false)
 
