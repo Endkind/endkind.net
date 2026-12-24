@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import Divider from '@components/Navbar/Divider.vue'
 import Dropdown from '@components/Navbar/Dropdown.vue'
 import Icon from '@components/Navbar/Icon.vue'
+import { resolveNavigationTarget } from '@components/Navbar/routeMatcher'
 import type { ExternalNavigationItem, NavigationDivider, NavigationItem } from '@/types/navigation'
 
 const props = withDefaults(
@@ -27,6 +28,7 @@ const emit = defineEmits<{
   select: []
   openSubmenu: [item: Extract<NavigationItem, { children: readonly NavigationItem[] }>, id: string]
 }>()
+const router = useRouter()
 
 function isDivider(item: NavigationItem): item is NavigationDivider {
   return 'type' in item && item.type === 'divider'
@@ -40,6 +42,12 @@ function isGroup(
 
 function isExternal(item: NavigationItem): item is ExternalNavigationItem {
   return !isDivider(item) && 'href' in item && item.href !== undefined
+}
+
+function hasAvailableDestination(item: NavigationItem): boolean {
+  return (
+    'to' in item && item.to !== undefined && resolveNavigationTarget(router, item.to) !== undefined
+  )
 }
 
 function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: MouseEvent) {
@@ -96,7 +104,12 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
     :data-navigation-id="props.itemId"
     :class="['relative min-w-0', desktop && !topLevel ? 'w-full' : '']"
   >
-    <RouterLink :to="props.item.to" custom v-slot="{ href, navigate, isActive }">
+    <RouterLink
+      v-if="hasAvailableDestination(props.item)"
+      :to="props.item.to"
+      custom
+      v-slot="{ href, navigate, isActive }"
+    >
       <a
         :href="href"
         :aria-current="isActive ? 'page' : undefined"
@@ -115,6 +128,21 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
         <span class="min-w-0 break-words">{{ props.item.label }}</span>
       </a>
     </RouterLink>
+    <span
+      v-else
+      aria-disabled="true"
+      :class="[
+        'flex min-w-0 items-center gap-2 rounded-lg text-sm font-medium text-base-content/60',
+        desktop ? 'min-h-8 px-2.5 py-1' : 'min-h-12 px-3 py-2',
+      ]"
+    >
+      <Icon
+        v-if="props.item.icon"
+        :icon="props.item.icon"
+        :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
+      />
+      <span class="min-w-0 break-words">{{ props.item.label }}</span>
+    </span>
     <span
       v-if="desktop && topLevel && props.activeNavigationId === props.itemId"
       class="pointer-events-none absolute inset-x-0 -bottom-2 h-0.5 rounded-full bg-primary"

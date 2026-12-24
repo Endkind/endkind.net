@@ -4,6 +4,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
 import MobileDrawer from '@components/Navbar/MobileDrawer.vue'
+import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
 import { useNavigation } from '@/composables/useNavigation'
 import type { NavigationItem } from '@/types/navigation'
@@ -33,7 +34,7 @@ function isItemActive(item: NavigationItem): boolean {
     return false
   }
 
-  if ('to' in item && item.to !== undefined && router.resolve(item.to).path === route.path) {
+  if ('to' in item && item.to !== undefined && matchesNavigationPath(router, item.to, route.path)) {
     return true
   }
 

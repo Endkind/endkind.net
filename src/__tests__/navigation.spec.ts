@@ -29,6 +29,19 @@ const runtimeNavigation = [
   { label: 'Runtime override', href: 'https://example.test/runtime' },
 ] as const satisfies readonly NavigationItem[]
 
+const unavailableRouteNavigation = [
+  { label: 'Unavailable destination', to: { name: 'not-registered' } },
+  {
+    label: 'Unavailable group',
+    children: [{ label: 'Unavailable child', to: { name: 'also-not-registered' } }],
+  },
+  {
+    label: 'Unavailable linked group',
+    to: { name: 'missing-group-route' },
+    children: [{ label: 'Available child', to: { name: 'Docker - Folia' } }],
+  },
+] as const satisfies readonly NavigationItem[]
+
 const nestedNavigation = [
   {
     label: 'Projects',
@@ -108,6 +121,12 @@ function createTestRouter() {
       { path: '/nested', name: 'nested', component: Page, meta: { navigation: nestedNavigation } },
       { path: '/custom', name: 'custom', component: CustomNavbarPage },
       { path: '/meta', name: 'meta', component: Page, meta: { navigation: metadataNavigation } },
+      {
+        path: '/unavailable-routes',
+        name: 'unavailable-routes',
+        component: Page,
+        meta: { navigation: unavailableRouteNavigation },
+      },
       {
         path: '/runtime',
         name: 'runtime',
@@ -294,6 +313,28 @@ describe('navigation', () => {
     expect(wrapper.find('svg[aria-label="Example"]').exists()).toBe(true)
     expect(links[0]?.attributes('href')).toBe('https://example.test/docs')
     expect(links[2]?.attributes('href')).toBe('https://example.test/community')
+  })
+
+  it('renders unavailable named destinations as inactive without throwing', async () => {
+    await router.push('/unavailable-routes')
+    await flushPromises()
+
+    const drawer = wrapper.find('.drawer-side aside')
+    expect(drawer.text()).toContain('Unavailable destination')
+    expect(drawer.text()).toContain('Unavailable group')
+    expect(drawer.text()).toContain('Unavailable linked group')
+    expect(drawer.find('a[aria-current="page"]').exists()).toBe(false)
+    expect(wrapper.find('.navbar-center [data-active-indicator]').exists()).toBe(false)
+
+    await drawer.find('button[aria-label="Open Unavailable group menu"]').trigger('click')
+    await flushPromises()
+    expect(drawer.text()).toContain('Unavailable child')
+    await drawer.find('[data-navigation-back]').trigger('click')
+    await flushPromises()
+
+    await drawer.find('button[aria-label="Open Unavailable linked group menu"]').trigger('click')
+    await flushPromises()
+    expect(drawer.find('a[href="/docker/folia"]').exists()).toBe(true)
   })
 
   it('prioritizes runtime overrides, honors an empty override, and resets on page leave', async () => {

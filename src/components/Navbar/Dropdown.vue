@@ -5,6 +5,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Icon from '@components/Navbar/Icon.vue'
 import Menu from '@components/Navbar/Menu.vue'
 import { menuDropdownScopeKey } from '@components/Navbar/menuScope'
+import { matchesNavigationPath, resolveNavigationTarget } from '@components/Navbar/routeMatcher'
 import type { LinkedNavigationGroup, NavigationGroup, NavigationItem } from '@/types/navigation'
 
 defineOptions({ name: 'NavbarDropdown' })
@@ -69,13 +70,19 @@ function hasDestination(
   return 'to' in item && item.to !== undefined
 }
 
+function hasAvailableDestination(
+  item: NavigationGroup | LinkedNavigationGroup,
+): item is LinkedNavigationGroup {
+  return hasDestination(item) && resolveNavigationTarget(router, item.to) !== undefined
+}
+
 function isNavigationGroup(item: NavigationItem): item is NavigationGroup | LinkedNavigationGroup {
   return 'children' in item && item.children !== undefined
 }
 
 function isItemActive(item: NavigationGroup | LinkedNavigationGroup): boolean {
   return (
-    (hasDestination(item) && router.resolve(item.to).path === route.path) ||
+    (hasDestination(item) && matchesNavigationPath(router, item.to, route.path)) ||
     item.children.some((child) => {
       if ('type' in child && child.type === 'divider') {
         return false
@@ -93,7 +100,11 @@ function isItemActive(item: NavigationGroup | LinkedNavigationGroup): boolean {
         return false
       }
 
-      return 'to' in child && child.to !== undefined && router.resolve(child.to).path === route.path
+      return (
+        'to' in child &&
+        child.to !== undefined &&
+        matchesNavigationPath(router, child.to, route.path)
+      )
     })
   )
 }
@@ -176,7 +187,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
     @pointerleave="closeOnPointerLeave"
   >
     <div
-      v-if="hasDestination(props.item)"
+      v-if="hasAvailableDestination(props.item)"
       data-split-navigation
       :class="[
         'inline-flex min-w-0 rounded-lg',

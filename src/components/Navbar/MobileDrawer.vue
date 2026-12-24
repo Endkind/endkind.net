@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import { useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
+import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
 import type { LinkedNavigationGroup, NavigationGroup, NavigationItem } from '@/types/navigation'
 
 const props = defineProps<{
@@ -35,11 +36,7 @@ function itemMatchesRoute(item: NavigationItem): boolean {
     return false
   }
 
-  try {
-    return router.resolve(item.to).path === route.path
-  } catch {
-    return false
-  }
+  return matchesNavigationPath(router, item.to, route.path)
 }
 
 function findActiveMenuPath(
