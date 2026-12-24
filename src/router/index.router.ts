@@ -1,10 +1,13 @@
 import type { RouteRecordRaw } from 'vue-router'
-import Index from '@/pages/Index.vue'
+import Page from '@/pages/Index.vue'
 
 const route: RouteRecordRaw = {
   path: '/',
   name: 'index',
-  component: Index,
+  component: Page,
+  meta: {
+    title: 'Test',
+  },
 }
 
 export default route
