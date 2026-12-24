@@ -13,6 +13,8 @@
       "@assets/*": ["./src/assets/*"],
       "@components": ["./src/components"],
       "@components/*": ["./src/components/*"],
+      "@config": ["./src/config"],
+      "@config/*": ["./src/config/*"],
       "@css": ["./src/css"],
       "@css/*": ["./src/css/*"],
       "@stores": ["./src/stores"],
