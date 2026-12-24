@@ -1,5 +1,10 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Navbar from '@components/Navbar.vue'
+</script>
 
-<template>Waterfall</template>
+<template>
+  <Navbar />
+  Waterfall
+</template>
 
 <style scoped></style>
