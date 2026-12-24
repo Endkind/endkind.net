@@ -7,6 +7,9 @@ const initialFavicon =
 
 afterEach(() => {
   document.title = initialTitle
+  if (router.hasRoute('title-test')) {
+    router.removeRoute('title-test')
+  }
   if (router.hasRoute('favicon-test')) {
     router.removeRoute('favicon-test')
   }
@@ -24,7 +27,14 @@ afterEach(() => {
 
 describe('router', () => {
   it('sets the route title once so page content can override it', async () => {
-    await router.push('/')
+    router.addRoute({
+      path: '/title-test',
+      name: 'title-test',
+      component: { render: () => null },
+      meta: { title: 'Test' },
+    })
+
+    await router.push('/title-test')
 
     expect(document.title).toBe('Test')
 
