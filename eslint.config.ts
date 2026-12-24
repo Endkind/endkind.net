@@ -22,8 +22,10 @@ export default defineConfigWithVueTs(
   vueTsConfigs.recommended,
 
   {
+    name: 'app/pages',
+    files: ['src/pages/**/*.vue'],
     rules: {
-      'vue/multi-word-component-names': ['error', { ignores: ['Index'] }],
+      'vue/multi-word-component-names': 'off',
     },
   },
 
