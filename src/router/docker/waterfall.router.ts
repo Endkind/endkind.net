@@ -1,6 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
 import Page from '@/pages/docker/Waterfall.vue'
-import favicon from '@public/favicon/docker/waterfall.svg'
 
 const route: RouteRecordRaw = {
   path: '/docker/waterfall',
@@ -8,7 +7,7 @@ const route: RouteRecordRaw = {
   component: Page,
   meta: {
     title: 'Waterfall Versions Overview',
-    favicon,
+    favicon: '/favicon/docker/waterfall.svg',
   },
 }
 

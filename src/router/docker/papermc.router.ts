@@ -1,6 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
 import Page from '@/pages/docker/PaperMC.vue'
-import favicon from '@public/favicon/docker/papermc.svg'
 
 const route: RouteRecordRaw = {
   path: '/docker/papermc',
@@ -8,7 +7,7 @@ const route: RouteRecordRaw = {
   component: Page,
   meta: {
     title: 'PaperMC Versions Overview',
-    favicon,
+    favicon: '/favicon/docker/papermc.svg',
   },
 }
 

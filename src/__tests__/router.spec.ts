@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import favicon from '@public/favicon/docker/papermc.svg'
 import router from '../router'
 
 const initialTitle = document.title
@@ -78,11 +77,11 @@ describe('router', () => {
     ).toBe(initialFavicon)
   })
 
-  it('uses the imported public favicon on the PaperMC route', async () => {
+  it('uses the public favicon URL on the PaperMC route', async () => {
     await router.push('/docker/papermc')
 
     expect(document.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute('href')).toBe(
-      favicon,
+      '/favicon/docker/papermc.svg',
     )
   })
 })

@@ -15,7 +15,6 @@
       "@components/*": ["./src/components/*"],
       "@css": ["./src/css"],
       "@css/*": ["./src/css/*"],
-      "@public/*": ["./public/*"],
       "@stores": ["./src/stores"],
       "@stores/*": ["./src/stores/*"],
       "@ts": ["./src/ts"],
