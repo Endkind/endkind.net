@@ -110,7 +110,7 @@ async function goBack() {
       :for="props.drawerId"
       class="drawer-overlay"
       aria-label="Close navigation"
-      @click="emit('close')"
+      @click.prevent="emit('close')"
     />
     <aside
       ref="drawerPanel"
