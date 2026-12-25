@@ -35,6 +35,42 @@ pnpm dev
 
 Vite prints the local development URL after startup.
 
+## Search
+
+Local search reads page routes from `router.getRoutes()`. Add section metadata only when the page actually renders an element with that `id`; the `installation` entry below is an example, not a section currently registered by the site:
+
+```ts
+import type { RouteRecordRaw } from 'vue-router'
+import Page from '@/pages/docker/Folia.vue'
+
+const route: RouteRecordRaw = {
+  path: 'folia',
+  name: 'Docker - Folia',
+  component: Page,
+  meta: {
+    icon: { simpleIcon: 'docker', color: 'brand' },
+    favicon: '/favicon/docker/folia.svg',
+    tags: ['minecraft', 'server', 'docker'],
+    sections: [
+      {
+        id: 'installation',
+        titleKey: 'docker.folia.installation.title',
+      },
+    ],
+  },
+}
+
+export default route
+```
+
+The public popular-pages endpoint is `GET /api/search/popular` on the current host, without a language prefix. It must return a JSON array of route names sorted from most to least popular, for example:
+
+```json
+["Docker - Folia", "Docker", "Docker - Waterfall"]
+```
+
+The client uses local route names, titles, icons, and destinations; unknown route names are ignored. Personal visit counts remain in the browser and are never sent to this endpoint.
+
 ## Available Commands
 
 - `pnpm build` — type-check and create a production build in `dist/`.

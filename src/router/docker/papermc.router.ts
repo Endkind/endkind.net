@@ -6,7 +6,7 @@ const route: RouteRecordRaw = {
   name: 'Docker - PaperMC',
   component: Page,
   meta: {
-    title: 'PaperMC Versions Overview',
+    titleKey: 'docker.papermc.title',
     favicon: '/favicon/docker/papermc.svg',
     tags: ['minecraft', 'server', 'docker'],
   },

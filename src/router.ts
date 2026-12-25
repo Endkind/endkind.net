@@ -1,8 +1,9 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { availableLanguages, getPreferredLanguage } from '@config/language'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
-import { loadLanguagePair, setActiveLanguage } from './i18n'
+import { i18n, loadLanguagePair, setActiveLanguage } from './i18n'
 import { getLanguageFromPath, withLanguagePrefix } from './router/language'
+import { recordPageVisit } from './search/visits'
 
 type RouteModule = {
   default: RouteRecordRaw | RouteRecordRaw[]
@@ -149,6 +150,18 @@ function getFaviconLink() {
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior(to) {
+    if (!to.hash) {
+      return undefined
+    }
+
+    try {
+      const element = document.getElementById(decodeURIComponent(to.hash.slice(1)))
+      return element ? { el: element, behavior: 'smooth' } : undefined
+    } catch {
+      return undefined
+    }
+  },
 })
 
 router.beforeEach(async (to) => {
@@ -182,12 +195,24 @@ router.afterEach((to, _from, failure) => {
     return
   }
 
+  const page = to.matched[to.matched.length - 1]
+  if (
+    typeof to.name === 'string' &&
+    to.name !== _from.name &&
+    page?.components?.default &&
+    page.meta.trackVisits !== false &&
+    !/(?:\(\.\*\)|\(\.\+\)|:pathMatch)/u.test(page.path)
+  ) {
+    recordPageVisit(to.name)
+  }
+
   const language = getLanguageFromPath(to.path)
   if (language) {
     setActiveLanguage(language)
   }
 
-  document.title = typeof to.meta.title === 'string' ? to.meta.title : defaultSiteName
+  const title = to.meta.titleKey ? i18n.global.t(to.meta.titleKey) : undefined
+  document.title = title || defaultSiteName
   getFaviconLink().setAttribute(
     'href',
     typeof to.meta.favicon === 'string' ? to.meta.favicon : defaultSiteFavicon,

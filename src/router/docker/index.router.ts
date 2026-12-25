@@ -6,6 +6,7 @@ const route: RouteRecordRaw = {
   name: 'Docker',
   component: Page,
   meta: {
+    icon: { simpleIcon: 'docker', color: 'brand' },
     tags: ['docker', 'container', 'images'],
   },
 }

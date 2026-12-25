@@ -1,0 +1,9 @@
+{
+  "title": "Foo-Beispiel",
+  "overview": "Übersicht",
+  "overviewText": "Ein Beispielabschnitt, der über die Seitensuche gefunden und direkt geöffnet werden kann.",
+  "configuration": "Konfiguration",
+  "configurationText": "Abschnittstitel werden anhand ihres Übersetzungsschlüssels in der aktiven Sprache angezeigt.",
+  "usage": "Verwendung",
+  "usageText": "Die Abschnitts-ID in den Routendaten entspricht der ID dieses Abschnitts ohne Raute."
+}

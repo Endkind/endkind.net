@@ -7,6 +7,7 @@ const route: RouteRecordRaw = {
   component: Page,
   meta: {
     tags: ['home'],
+    trackVisits: false,
   },
 }
 

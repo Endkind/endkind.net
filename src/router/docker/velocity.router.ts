@@ -6,7 +6,7 @@ const route: RouteRecordRaw = {
   name: 'Docker - Velocity',
   component: Page,
   meta: {
-    title: 'Velocity Versions Overview',
+    titleKey: 'docker.velocity.title',
     favicon: '/favicon/docker/velocity.svg',
     tags: ['minecraft', 'proxy', 'docker'],
   },

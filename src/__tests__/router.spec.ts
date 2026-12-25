@@ -77,6 +77,23 @@ describe('router', () => {
     }
   })
 
+  it('scrolls to section IDs containing CSS-special characters', () => {
+    const id = 'section:one.with[brackets]'
+    const element = document.createElement('section')
+    element.id = id
+    document.body.append(element)
+
+    const to = {
+      ...router.currentRoute.value,
+      hash: `#${encodeURIComponent(id)}`,
+    }
+    const result = router.options.scrollBehavior?.(to, router.currentRoute.value, null)
+
+    expect(result).toEqual({ el: element, behavior: 'smooth' })
+
+    element.remove()
+  })
+
   it('builds renamed and nested prefixes while keeping ungrouped paths unchanged', () => {
     const Page = { render: () => null }
     const routes = buildRoutes({
@@ -160,12 +177,14 @@ describe('router', () => {
       path: optionalLanguagePath('/title-test'),
       name: 'title-test',
       component: { render: () => null },
-      meta: { title: 'Test' },
+      meta: { titleKey: 'docker.folia.title' },
     })
 
-    await router.push('/title-test')
+    await router.push('/en-us/title-test')
 
-    expect(document.title).toBe('Test')
+    expect(document.title).toBe('Folia Versions Overview')
+    await router.push('/de-de/title-test')
+    expect(document.title).toBe('Folia-Versionsübersicht')
 
     document.title = 'Page title'
     await Promise.resolve()

@@ -7,11 +7,12 @@ import Menu from '@components/Navbar/Menu.vue'
 import MobileDrawer from '@components/Navbar/MobileDrawer.vue'
 import ThemeController from '@components/Navbar/ThemeController.vue'
 import LanguageSelector from '@components/Navbar/LanguageSelector.vue'
+import Search from '@components/Search.vue'
 import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
-import { dropdownOpenEventName } from '@/composables/dropdownEvents'
+import { dropdownOpenEventName } from '@composables/dropdownEvents'
 import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
-import { useNavigation } from '@/composables/useNavigation'
+import { useNavigation } from '@composables/useNavigation'
 import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { NavigationItem } from '@/types/navigation'
 
@@ -37,6 +38,9 @@ const closeMenuRequest = ref(0)
 const drawerId = useId()
 const rootElement = ref<HTMLElement | null>(null)
 const menuButton = ref<HTMLButtonElement | null>(null)
+const searchComponent = ref<{ open: (source?: 'desktop' | 'mobile' | 'keyboard') => void } | null>(
+  null,
+)
 
 function isItemActive(item: NavigationItem): boolean {
   if ('type' in item) {
@@ -69,7 +73,7 @@ function closeNavigation() {
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape') {
+  if (event.key !== 'Escape' || event.defaultPrevented) {
     return
   }
 
@@ -112,6 +116,10 @@ watch(isOpen, async (open) => {
     menuButton.value?.focus()
   }
 })
+
+function openMobileSearch() {
+  searchComponent.value?.open('mobile')
+}
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
@@ -176,6 +184,12 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="navbar-end gap-2">
+          <Search
+            ref="searchComponent"
+            class="hidden lg:inline-flex"
+            :mobile-focus-target="menuButton"
+            @opened="closeNavigation"
+          />
           <slot name="actions">
             <ThemeController />
             <LanguageSelector />
@@ -192,6 +206,7 @@ onBeforeUnmount(() => {
       :auto-open-active-menu="props.autoOpenActiveMenu"
       @close="closeNavigation"
       @select="closeNavigation"
+      @open-search="openMobileSearch"
     />
   </div>
 </template>

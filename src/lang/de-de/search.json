@@ -1,0 +1,23 @@
+{
+  "open": "Suchen …",
+  "dialogLabel": "Seitensuche",
+  "placeholder": "Suche nach Seiten und Abschnitten …",
+  "close": "Suche schließen",
+  "settings": "Sucheinstellungen",
+  "settingsTitle": "Sucheinstellungen",
+  "resultCount": "0 Treffer | 1 Treffer | {count} Treffer",
+  "personal": "Persönlich",
+  "popular": "Allgemein beliebt",
+  "noResults": "Keine passenden Seiten oder Abschnitte gefunden.",
+  "results": "Suchergebnisse",
+  "display": "Anzeigen",
+  "preferTitle": "Seitentitel bevorzugen",
+  "path": "Pfad anzeigen",
+  "tags": "Tags anzeigen",
+  "tagField": "Tags",
+  "searchIn": "Durchsuchen",
+  "title": "Seitentitel",
+  "sections": "Abschnitte",
+  "name": "Routenname",
+  "reset": "Auf Standardwerte zurücksetzen"
+}

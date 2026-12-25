@@ -1,0 +1,9 @@
+{
+  "title": "Foo Example",
+  "overview": "Overview",
+  "overviewText": "An example section that can be found and opened directly from the page search.",
+  "configuration": "Configuration",
+  "configurationText": "Section titles are displayed in the active language using their translation key.",
+  "usage": "Usage",
+  "usageText": "The section ID in the route metadata matches this section's ID without the hash."
+}
