@@ -28,7 +28,7 @@ function readStoredTheme(): ThemeSelection {
       return 'system'
     }
 
-    if (storedTheme && availableThemes.includes(storedTheme)) {
+    if (storedTheme && availableThemes.some((theme) => theme === storedTheme)) {
       return storedTheme as ThemeName
     }
 
