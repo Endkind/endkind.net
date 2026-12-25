@@ -77,6 +77,23 @@ describe('router', () => {
     }
   })
 
+  it('scrolls to section IDs containing CSS-special characters', () => {
+    const id = 'section:one.with[brackets]'
+    const element = document.createElement('section')
+    element.id = id
+    document.body.append(element)
+
+    const to = {
+      ...router.currentRoute.value,
+      hash: `#${encodeURIComponent(id)}`,
+    }
+    const result = router.options.scrollBehavior?.(to, router.currentRoute.value, null)
+
+    expect(result).toEqual({ el: element, behavior: 'smooth' })
+
+    element.remove()
+  })
+
   it('builds renamed and nested prefixes while keeping ungrouped paths unchanged', () => {
     const Page = { render: () => null }
     const routes = buildRoutes({

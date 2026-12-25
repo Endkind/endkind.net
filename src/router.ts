@@ -156,7 +156,8 @@ const router = createRouter({
     }
 
     try {
-      return document.querySelector(to.hash) ? { el: to.hash, behavior: 'smooth' } : undefined
+      const element = document.getElementById(decodeURIComponent(to.hash.slice(1)))
+      return element ? { el: element, behavior: 'smooth' } : undefined
     } catch {
       return undefined
     }
