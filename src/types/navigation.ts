@@ -15,6 +15,7 @@ export type NavigationIcon = {
 
 interface NavigationItemBase {
   label: string
+  labelKey?: string
   icon?: NavigationIcon
 }
 
@@ -50,11 +51,13 @@ export type NavigationDivider =
   | {
       type: 'divider'
       label?: never
+      labelKey?: never
       icon?: never
     }
   | {
       type: 'divider'
       label: string
+      labelKey?: string
       icon?: NavigationIcon
     }
 

@@ -35,6 +35,7 @@ const dockerPageLinks = [
 const proxiesDivider = {
   type: 'divider',
   label: 'Proxys',
+  labelKey: 'navbar.proxies',
   icon: { heroicon: GlobeAltIcon },
 } as const satisfies NavigationDivider
 
@@ -43,6 +44,7 @@ const simpleDivider = { type: 'divider' } as const satisfies NavigationDivider
 export const defaultNavigation = [
   {
     label: 'Startseite',
+    labelKey: 'navbar.home',
     to: { name: 'index' },
     icon: { heroicon: HomeIcon },
   },
@@ -54,6 +56,7 @@ export const defaultNavigation = [
   },
   {
     label: 'Docker (nur Menü)',
+    labelKey: 'navbar.dockerMenuOnly',
     icon: { heroicon: CubeIcon },
     children: [...dockerPageLinks.slice(0, 2), simpleDivider, ...dockerPageLinks.slice(2)],
   },

@@ -7,6 +7,10 @@ import { CpuChipIcon } from '@heroicons/vue/24/outline'
 import Navbar from '@components/Navbar.vue'
 import { defaultNavigation } from '@config/navigation'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
+import { getLanguageBySlug } from '@config/language'
+import { availableThemes } from '@/composables/useTheme'
+import { i18n, loadLanguagePair, setActiveLanguage } from '@/i18n'
+import { selectTheme } from '@/composables/useTheme'
 import { useNavigation } from '@/composables/useNavigation'
 import { useNavigationStore } from '@/stores/navigation'
 import type { NavigationItem } from '@/types/navigation'
@@ -149,13 +153,67 @@ describe('navigation', () => {
   let wrapper: VueWrapper
 
   beforeEach(async () => {
+    const language = getLanguageBySlug('en-us')!
+    await loadLanguagePair(language)
+    setActiveLanguage(language)
+    selectTheme('system')
     const pinia = createPinia()
     setActivePinia(pinia)
     router = createTestRouter()
     await router.push('/')
     await router.isReady()
-    wrapper = mount(Host, { attachTo: document.body, global: { plugins: [pinia, router] } })
+    wrapper = mount(Host, {
+      attachTo: document.body,
+      global: { plugins: [pinia, i18n, router] },
+    })
     await flushPromises()
+  })
+
+  it('shows default theme and language actions with keyboard and outside-click closing', async () => {
+    expect(wrapper.find('[data-action-dropdown="theme"]').exists()).toBe(true)
+    expect(wrapper.find('[data-action-dropdown="language"]').exists()).toBe(true)
+
+    const themeTrigger = wrapper.find('[data-action-dropdown="theme"] > button')
+    await themeTrigger.trigger('click')
+    expect(wrapper.findAll('[role="menuitemradio"]')).toHaveLength(availableThemes.length + 1)
+    const systemTheme = wrapper.find('[data-action-dropdown="theme"] [role="menuitemradio"]')
+    await systemTheme.trigger('keydown', { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(
+      wrapper.findAll('[data-action-dropdown="theme"] [role="menuitemradio"]')[1]?.element,
+    )
+
+    const darkTheme = wrapper
+      .findAll('[role="menuitemradio"]')
+      .find((item) => item.text().includes('Dark'))
+    expect(darkTheme).toBeDefined()
+    await darkTheme!.trigger('click')
+    expect(window.localStorage.getItem('endkind-theme')).toBe('dark')
+    expect(wrapper.find('[data-action-dropdown="theme"] [role="menu"]').exists()).toBe(false)
+
+    const languageTrigger = wrapper.find('[data-action-dropdown="language"] > button')
+    await languageTrigger.trigger('click')
+    expect(
+      wrapper.find('[data-action-dropdown="language"] [aria-label="DE-DE Deutsch"]').exists(),
+    ).toBe(true)
+    expect(wrapper.find('[data-action-dropdown="theme"] [role="menu"]').exists()).toBe(false)
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await flushPromises()
+    expect(wrapper.find('[data-action-dropdown="language"] [role="menu"]').exists()).toBe(false)
+
+    await languageTrigger.trigger('click')
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    await flushPromises()
+    expect(wrapper.find('[data-action-dropdown="language"] [role="menu"]').exists()).toBe(false)
+  })
+
+  it('lets a page-provided actions slot replace the default controllers', async () => {
+    await router.push('/custom')
+    await flushPromises()
+
+    expect(wrapper.find('[data-test="action-slot"]').exists()).toBe(true)
+    expect(wrapper.find('[data-action-dropdown="theme"]').exists()).toBe(false)
+    expect(wrapper.find('[data-action-dropdown="language"]').exists()).toBe(false)
   })
 
   afterEach(() => {
@@ -213,20 +271,20 @@ describe('navigation', () => {
     await drawer.find('button[aria-label="Open Docker menu"]').trigger('click')
     expect(drawer.findAll('[data-menu-list="submenu"] a[href^="/docker/"]')).toHaveLength(4)
     expect(drawer.findAll('[role="separator"]')).toHaveLength(1)
-    expect(wrapper.findAll('[role="separator"][aria-label="Proxys"]')).toHaveLength(1)
+    expect(wrapper.findAll('[role="separator"][aria-label="Proxies"]')).toHaveLength(1)
     await drawer.find('[data-navigation-back]').trigger('click')
-    await drawer.find('button[aria-label="Open Docker (nur Menü) menu"]').trigger('click')
+    await drawer.find('button[aria-label="Open Docker (menu only) menu"]').trigger('click')
     expect(drawer.findAll('[role="separator"]')).toHaveLength(1)
 
     await desktopMenu.find('button[aria-label="Open Docker menu"]').trigger('click')
     const linkedToggle = desktopMenu.find('button[aria-label="Close Docker menu"]')
-    await desktopMenu.find('button[aria-label="Open Docker (nur Menü) menu"]').trigger('click')
+    await desktopMenu.find('button[aria-label="Open Docker (menu only) menu"]').trigger('click')
     expect(linkedToggle.attributes('aria-expanded')).toBe('false')
     expect(desktopMenu.findAll('[data-menu-bridge]')).toHaveLength(1)
 
     await drawer.find('[data-navigation-back]').trigger('click')
     await wrapper.find('.navbar-start > button').trigger('click')
-    await desktopMenu.find('button[aria-label="Close Docker (nur Menü) menu"]').trigger('click')
+    await desktopMenu.find('button[aria-label="Close Docker (menu only) menu"]').trigger('click')
 
     const destinations = [
       { path: '/docker/folia', name: 'Docker - Folia' },
@@ -567,7 +625,7 @@ describe('navigation', () => {
     await group.find('[data-navigation-toggle]').trigger('click')
     const labeledDivider = drawer.find('[data-navigation-divider="labeled"]')
     expect(labeledDivider.exists()).toBe(true)
-    expect(labeledDivider.attributes('aria-label')).toBe('Proxys')
+    expect(labeledDivider.attributes('aria-label')).toBe('Proxies')
     const divider = labeledDivider
     expect(divider?.attributes('tabindex')).toBeUndefined()
     expect(divider?.find('a, button').exists()).toBe(false)
@@ -576,7 +634,7 @@ describe('navigation', () => {
     await drawer.find('[data-navigation-back]').trigger('click')
     await drawer
       .find(
-        '[data-navigation-entry] [data-navigation-toggle][aria-label="Open Docker (nur Menü) menu"]',
+        '[data-navigation-entry] [data-navigation-toggle][aria-label="Open Docker (menu only) menu"]',
       )
       .trigger('click')
     const plainDivider = drawer.find('[data-navigation-divider="plain"]')

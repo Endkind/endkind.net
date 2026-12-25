@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Icon from '@components/Navbar/Icon.vue'
 import Menu from '@components/Navbar/Menu.vue'
 import { menuDropdownScopeKey } from '@components/Navbar/menuScope'
 import { matchesNavigationPath, resolveNavigationTarget } from '@components/Navbar/routeMatcher'
+import { announceDropdownOpen } from '@/composables/dropdownEvents'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { LinkedNavigationGroup, NavigationGroup, NavigationItem } from '@/types/navigation'
 
 defineOptions({ name: 'NavbarDropdown' })
@@ -34,6 +38,18 @@ const emit = defineEmits<{
 }>()
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
+const displayLabel = computed(() =>
+  props.item.labelKey ? t(props.item.labelKey) : props.item.label,
+)
+const itemTarget = computed(() =>
+  hasDestination(props.item)
+    ? localizedRouteTarget(router, props.item.to, currentLanguage.value)
+    : undefined,
+)
 const menuScope = inject(menuDropdownScopeKey)!
 
 const isOpen = computed(() => menuScope.activeId.value === props.itemId)
@@ -73,7 +89,16 @@ function hasDestination(
 function hasAvailableDestination(
   item: NavigationGroup | LinkedNavigationGroup,
 ): item is LinkedNavigationGroup {
-  return hasDestination(item) && resolveNavigationTarget(router, item.to) !== undefined
+  if (!hasDestination(item)) {
+    return false
+  }
+
+  return (
+    resolveNavigationTarget(
+      router,
+      localizedRouteTarget(router, item.to, currentLanguage.value),
+    ) !== undefined
+  )
 }
 
 function isNavigationGroup(item: NavigationItem): item is NavigationGroup | LinkedNavigationGroup {
@@ -125,6 +150,7 @@ function toggleMenu() {
   }
 
   menuScope.open(props.itemId)
+  announceDropdownOpen('navigation')
   openedByHover = false
   suppressHover.value = false
 }
@@ -137,6 +163,7 @@ function openOnPointerEnter(event: PointerEvent) {
   }
 
   menuScope.open(props.itemId)
+  announceDropdownOpen('navigation')
   openedByHover = true
 }
 
@@ -166,7 +193,7 @@ function closeOnPointerLeave(event: PointerEvent) {
 }
 
 function toggleLabel() {
-  return `${isOpen.value ? 'Close' : 'Open'} ${props.item.label} menu`
+  return t(isOpen.value ? 'navbar.closeMenu' : 'navbar.openMenu', { label: displayLabel.value })
 }
 
 function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: MouseEvent) {
@@ -194,7 +221,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
         desktop ? (topLevel ? 'w-max' : 'flex w-full') : 'flex w-full',
       ]"
     >
-      <RouterLink :to="props.item.to" custom v-slot="{ href, navigate, isExactActive }">
+      <RouterLink :to="itemTarget!" custom v-slot="{ href, navigate, isExactActive }">
         <a
           :href="href"
           :aria-current="isExactActive ? 'page' : undefined"
@@ -214,7 +241,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
             :icon="props.item.icon"
             :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
           />
-          <span class="min-w-0 break-words">{{ props.item.label }}</span>
+          <span class="min-w-0 break-words">{{ displayLabel }}</span>
         </a>
       </RouterLink>
       <button
@@ -264,7 +291,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
           :icon="props.item.icon"
           :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
         />
-        <span class="min-w-0 break-words">{{ props.item.label }}</span>
+        <span class="min-w-0 break-words">{{ displayLabel }}</span>
       </span>
       <component
         :is="(desktop && !topLevel) || mobileStack ? ChevronRightIcon : ChevronDownIcon"

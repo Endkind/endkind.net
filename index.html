@@ -1,6 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US" data-daisyui-themes="__DAISYUI_THEME_NAMES__">
   <head>
+    <script>
+      try {
+        const theme = localStorage.getItem('endkind-theme')
+        const availableThemes = document.documentElement.dataset.daisyuiThemes?.split(',') ?? []
+        if (theme === 'system') {
+          localStorage.removeItem('endkind-theme')
+          document.documentElement.removeAttribute('data-theme')
+        } else if (theme && availableThemes.includes(theme)) {
+          document.documentElement.setAttribute('data-theme', theme)
+        } else if (theme) {
+          localStorage.removeItem('endkind-theme')
+          document.documentElement.removeAttribute('data-theme')
+        }
+      } catch {
+        // The application will fall back to the system theme when storage is unavailable.
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

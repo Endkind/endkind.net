@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import { useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
@@ -23,6 +24,7 @@ interface MenuView {
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 const menuStack = ref<MenuView[]>([])
 const backButton = ref<HTMLButtonElement | null>(null)
 const drawerPanel = ref<HTMLElement | null>(null)
@@ -30,6 +32,14 @@ const currentItems = computed(
   () => menuStack.value[menuStack.value.length - 1]?.items ?? props.items,
 )
 const currentPrefix = computed(() => menuStack.value[menuStack.value.length - 1]?.focusId ?? 'root')
+
+function displayLabel(item: NavigationItem) {
+  return 'labelKey' in item && item.labelKey
+    ? t(item.labelKey)
+    : 'label' in item
+      ? (item.label ?? '')
+      : ''
+}
 
 function itemMatchesRoute(item: NavigationItem): boolean {
   if ('type' in item || 'href' in item || !('to' in item) || item.to === undefined) {
@@ -56,7 +66,7 @@ function findActiveMenuPath(
     if ('children' in item && item.children !== undefined) {
       const activePath = findActiveMenuPath(item.children, `${prefix}.${index}`, [
         ...ancestors,
-        { items: item.children, label: item.label, focusId: `${prefix}.${index}` },
+        { items: item.children, label: displayLabel(item), focusId: `${prefix}.${index}` },
       ])
       if (activePath) {
         return activePath
@@ -80,7 +90,10 @@ watch(
 )
 
 async function openSubmenu(item: NavigationGroup | LinkedNavigationGroup, focusId: string) {
-  menuStack.value = [...menuStack.value, { items: item.children, label: item.label, focusId }]
+  menuStack.value = [
+    ...menuStack.value,
+    { items: item.children, label: displayLabel(item), focusId },
+  ]
   await nextTick()
   backButton.value?.focus()
 }
@@ -106,13 +119,13 @@ async function goBack() {
     <label
       :for="props.drawerId"
       class="drawer-overlay"
-      aria-label="Close navigation"
+      :aria-label="t('navbar.closeNavigation')"
       @click.prevent="emit('close')"
     />
     <aside
       ref="drawerPanel"
       class="min-h-full w-80 max-w-[85vw] bg-base-100 p-4 text-base-content"
-      aria-label="Mobile navigation"
+      :aria-label="t('navbar.mobileNavigation')"
       :data-navigation-view-depth="menuStack.length"
     >
       <template v-if="menuStack.length > 0">
@@ -120,12 +133,16 @@ async function goBack() {
           ref="backButton"
           type="button"
           data-navigation-back
-          :aria-label="`Back from ${menuStack[menuStack.length - 1]?.label ?? 'submenu'}`"
+          :aria-label="
+            t('navbar.backFrom', {
+              label: menuStack[menuStack.length - 1]?.label ?? t('navbar.submenu'),
+            })
+          "
           class="btn btn-ghost mb-2 min-h-12 w-full justify-start gap-2 px-2 text-sm font-normal"
           @click="goBack"
         >
           <ChevronLeftIcon class="size-4" aria-hidden="true" />
-          <span>Back</span>
+          <span>{{ t('common.back') }}</span>
         </button>
         <div class="divider my-2" aria-hidden="true" />
       </template>
