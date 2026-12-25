@@ -1,5 +1,6 @@
 {
   "open": "Search …",
+  "dialogLabel": "Page search",
   "placeholder": "Search pages and sections …",
   "close": "Close search",
   "settings": "Search settings",

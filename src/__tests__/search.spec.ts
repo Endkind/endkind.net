@@ -1,10 +1,13 @@
 import { defineComponent } from 'vue'
+import { createI18n } from 'vue-i18n'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter, type RouteRecordRaw } from 'vue-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { searchConfig } from '@config/search'
 import { getLanguageBySlug } from '@config/language'
 import SearchResultIcon from '@components/SearchResultIcon.vue'
+import SearchDialog from '@components/SearchDialog.vue'
+import SearchHighlightedText from '@components/SearchHighlightedText.vue'
 import router from '../router'
 import { localizedRouteTarget } from '@/router/language'
 import {
@@ -30,6 +33,7 @@ const fixtureTranslations: Record<string, string> = {
   'fixture.otherTitle': 'Other title',
   'fixture.installation': 'Installation',
   'fixture.advanced': 'Advanced options',
+  'example.foo.title': 'Foo Example',
 }
 
 function translateFixture(key: string) {
@@ -160,6 +164,10 @@ describe('local page search', () => {
         key === 'fixture.guideTitle' ? 'Einrichtungsanleitung' : translateFixture(key),
       ).find(({ name }) => name === 'Guide')?.title,
     ).toBe('Einrichtungsanleitung')
+    expect(
+      getSearchablePages(router, translateFixture).find(({ name }) => name === 'Example - Foo')
+        ?.title,
+    ).toBe('Foo Example')
 
     const guide = fixturePages.find(({ name }) => name === 'Guide')!
     expect(getDisplayName(guide, createSettings())).toBe('Guide to Setup')
@@ -463,5 +471,73 @@ describe('search result icons', () => {
     await imageIcon.find('img').trigger('error')
     expect(imageIcon.find('img').exists()).toBe(false)
     expect(imageIcon.find('svg').exists()).toBe(true)
+  })
+})
+
+describe('search accessibility', () => {
+  it('highlights matches regardless of diacritics', () => {
+    const testI18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': {} } })
+    const wrapper = mount(SearchHighlightedText, {
+      props: { text: 'Café noir', query: 'cafe', active: true },
+      global: { plugins: [testI18n] },
+    })
+
+    expect(
+      wrapper
+        .findAll('span')
+        .some((span) => span.text() === 'Café' && span.classes().includes('underline')),
+    ).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('keeps focus in the dialog and exposes its active result', async () => {
+    const testRouter = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/sample', name: 'Sample page', component: Page }],
+    })
+    await testRouter.push('/sample')
+    const messages = {
+      'en-US': {
+        search: {
+          dialogLabel: 'Page search',
+          placeholder: 'Search pages',
+          resultCount: '0 results | 1 result | {count} results',
+          results: 'Search results',
+          settings: 'Search settings',
+          close: 'Close search',
+          personal: 'Personal',
+          popular: 'Popular',
+          noResults: 'No results',
+        },
+      },
+    }
+    const testI18n = createI18n({ legacy: false, locale: 'en-US', messages })
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false } as Response)
+    const wrapper = mount(SearchDialog, {
+      props: { open: false },
+      global: { plugins: [testRouter, testI18n] },
+      attachTo: document.body,
+    })
+    await wrapper.setProps({ open: true })
+    await flushPromises()
+
+    const dialog = wrapper.get('[role="dialog"]')
+    const input = wrapper.get('input')
+    expect(dialog.attributes('aria-label')).toBe('Page search')
+    expect(document.activeElement).toBe(input.element)
+
+    await input.trigger('keydown', { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(wrapper.get('button[aria-label="Close search"]').element)
+    await wrapper.get('button[aria-label="Close search"]').trigger('keydown', { key: 'Tab' })
+    expect(document.activeElement).toBe(input.element)
+
+    await input.setValue('Sample')
+    await flushPromises()
+    expect(input.attributes('aria-controls')).toBe('search-results-listbox')
+    const activeOptionId = input.attributes('aria-activedescendant')
+    expect(activeOptionId).toBe('search-results-listbox-option-0')
+    expect(wrapper.get(`#${activeOptionId}`).attributes('aria-selected')).toBe('true')
+
+    wrapper.unmount()
   })
 })

@@ -33,6 +33,7 @@ const route = useRoute()
 const router = useRouter()
 const query = ref('')
 const input = ref<HTMLInputElement | null>(null)
+const dialogElement = ref<HTMLElement | null>(null)
 const settingsOpen = ref(false)
 const selectedIndex = ref(0)
 const popularNames = ref<string[]>([])
@@ -70,6 +71,10 @@ const groups = computed<SearchResultGroup[]>(() => {
 })
 
 const visibleResults = computed(() => groups.value.flatMap((group) => group.results))
+const resultsListId = 'search-results-listbox'
+const activeDescendantId = computed(() =>
+  visibleResults.value.length ? `${resultsListId}-option-${selectedIndex.value}` : undefined,
+)
 const resultCount = computed(() =>
   hasQuery.value ? searchResults.value.length : visibleResults.value.length,
 )
@@ -137,6 +142,38 @@ function handleInputKeydown(event: KeyboardEvent) {
   }
 }
 
+function handleDialogKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Tab') {
+    return
+  }
+
+  const focusableElements = Array.from(
+    dialogElement.value?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [],
+  ).filter((element) => !element.closest('[hidden], [inert]'))
+  const firstElement = focusableElements[0]
+  const lastElement = focusableElements[focusableElements.length - 1]
+
+  if (!firstElement || !lastElement) {
+    event.preventDefault()
+    dialogElement.value?.focus()
+    return
+  }
+
+  const activeElementIndex = focusableElements.indexOf(document.activeElement as HTMLElement)
+  if (event.shiftKey && activeElementIndex <= 0) {
+    event.preventDefault()
+    lastElement.focus()
+  } else if (
+    !event.shiftKey &&
+    (activeElementIndex === -1 || activeElementIndex === focusableElements.length - 1)
+  ) {
+    event.preventDefault()
+    firstElement.focus()
+  }
+}
+
 async function openResult(result: SearchResult) {
   const language = getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!
   const target = localizedRouteTarget(
@@ -179,11 +216,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKeydown)
 <template>
   <div
     v-if="props.open"
+    ref="dialogElement"
     class="modal modal-open fixed inset-0 z-[100] bg-base-content/40 p-2 sm:p-6"
     role="dialog"
     aria-modal="true"
-    :aria-label="t('search.settingsTitle')"
+    :aria-label="t('search.dialogLabel')"
     @click.self="emit('close')"
+    @keydown="handleDialogKeydown"
   >
     <div
       class="modal-box flex h-[88dvh] max-h-[88dvh] w-[calc(100vw-1rem)] max-w-[80rem] flex-col overflow-hidden rounded-box border border-base-300 bg-base-100 p-0 text-base-content shadow-2xl sm:h-[85dvh] sm:max-h-[85dvh] sm:w-full"
@@ -196,9 +235,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKeydown)
           ref="input"
           v-model="query"
           type="search"
+          role="combobox"
           class="input input-ghost h-14 min-h-0 min-w-0 flex-1 rounded-none px-0 text-lg focus:outline-none sm:text-xl"
           :placeholder="t('search.placeholder')"
           :aria-label="t('search.placeholder')"
+          :aria-controls="resultsListId"
+          :aria-activedescendant="activeDescendantId"
+          aria-autocomplete="list"
+          aria-expanded="true"
           autocomplete="off"
           spellcheck="false"
           @keydown="handleInputKeydown"
@@ -233,6 +277,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKeydown)
         @reset="restoreDefaults"
       />
       <SearchResultsList
+        :listbox-id="resultsListId"
         :groups="groups"
         :query="query"
         :settings="settings"
