@@ -5,6 +5,9 @@ const route: RouteRecordRaw = {
   path: '/docker',
   name: 'Docker',
   component: Page,
+  meta: {
+    tags: ['docker', 'container', 'images'],
+  },
 }
 
 export default route

@@ -5,6 +5,9 @@ const route: RouteRecordRaw = {
   path: '/',
   name: 'index',
   component: Page,
+  meta: {
+    tags: ['home'],
+  },
 }
 
 export default route
