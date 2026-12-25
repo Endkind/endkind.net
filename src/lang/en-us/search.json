@@ -1,0 +1,22 @@
+{
+  "open": "Search …",
+  "placeholder": "Search pages and sections …",
+  "close": "Close search",
+  "settings": "Search settings",
+  "settingsTitle": "Search settings",
+  "resultCount": "0 results | 1 result | {count} results",
+  "personal": "Personal",
+  "popular": "Popular",
+  "noResults": "No matching pages or sections found.",
+  "results": "Search results",
+  "display": "Display",
+  "preferTitle": "Prefer page title",
+  "path": "Show path",
+  "tags": "Show tags",
+  "tagField": "Tags",
+  "searchIn": "Search in",
+  "title": "Page title",
+  "sections": "Sections",
+  "name": "Route name",
+  "reset": "Reset to defaults"
+}

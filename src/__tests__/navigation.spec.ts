@@ -216,6 +216,64 @@ describe('navigation', () => {
     expect(wrapper.find('[data-action-dropdown="language"]').exists()).toBe(false)
   })
 
+  it('opens local search by shortcut, updates results while typing, and navigates the selected route', async () => {
+    const searchTrigger = wrapper.find('[data-search-trigger="desktop"]')
+    expect(searchTrigger.exists()).toBe(true)
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))
+    await flushPromises()
+
+    const dialog = wrapper.find('[role="dialog"]')
+    const input = dialog.find<HTMLInputElement>('input[type="search"]')
+    expect(dialog.exists()).toBe(true)
+    expect(document.activeElement).toBe(input.element)
+
+    await input.setValue('docker')
+    await flushPromises()
+    expect(dialog.findAll('[role="option"]')).toHaveLength(5)
+    expect(dialog.find('[role="option"][aria-selected="true"]').text()).toContain('Docker')
+
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    expect(dialog.findAll('[role="option"][aria-selected="true"]')).toHaveLength(1)
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(router.currentRoute.value.name).toBe('Docker - Folia')
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('opens from the desktop search button and returns focus there after Escape', async () => {
+    const searchTrigger = wrapper.find('[data-search-trigger="desktop"]')
+    await searchTrigger.trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await flushPromises()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(searchTrigger.element)
+  })
+
+  it('opens search from the mobile drawer and restores focus to its hamburger on close', async () => {
+    const menuButton = wrapper.find('.navbar-start > button')
+    await menuButton.trigger('click')
+    await flushPromises()
+
+    const mobileSearch = wrapper.find('[data-search-trigger="mobile"]')
+    expect(mobileSearch.exists()).toBe(true)
+    await mobileSearch.trigger('click')
+    await flushPromises()
+
+    const dialog = wrapper.find('[role="dialog"]')
+    expect(dialog.exists()).toBe(true)
+    expect(document.activeElement).toBe(dialog.find('input[type="search"]').element)
+    await dialog.find('button[aria-label="Close search"]').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(menuButton.element)
+  })
+
   afterEach(() => {
     wrapper.unmount()
   })
@@ -319,7 +377,8 @@ describe('navigation', () => {
 
     const drawer = wrapper.find('.drawer-side aside')
     expect(drawer.attributes('data-navigation-view-depth')).toBe('1')
-    expect(drawer.find('button').text()).toContain('Back')
+    expect(drawer.find('[data-search-trigger="mobile"]').exists()).toBe(true)
+    expect(drawer.find('[data-navigation-back]').text()).toContain('Back')
     expect(drawer.find('a[href="/docker/folia"]').exists()).toBe(true)
     await drawer.find('[data-navigation-back]').trigger('click')
     await flushPromises()

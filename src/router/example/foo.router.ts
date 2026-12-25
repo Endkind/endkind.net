@@ -1,10 +1,17 @@
 import type { RouteRecordRaw } from 'vue-router'
-import Page from '@/pages/Index.vue'
+import Page from '@/pages/example/Foo.vue'
 
 const route: RouteRecordRaw = {
   path: 'foo',
   name: 'Example - Foo',
   component: Page,
+  meta: {
+    sections: [
+      { id: 'overview', titleKey: 'example.foo.overview' },
+      { id: 'configuration', titleKey: 'example.foo.configuration' },
+      { id: 'usage', titleKey: 'example.foo.usage' },
+    ],
+  },
 }
 
 export default route

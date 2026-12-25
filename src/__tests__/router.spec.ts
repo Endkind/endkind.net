@@ -160,12 +160,14 @@ describe('router', () => {
       path: optionalLanguagePath('/title-test'),
       name: 'title-test',
       component: { render: () => null },
-      meta: { title: 'Test' },
+      meta: { titleKey: 'docker.folia.title' },
     })
 
-    await router.push('/title-test')
+    await router.push('/en-us/title-test')
 
-    expect(document.title).toBe('Test')
+    expect(document.title).toBe('Folia Versions Overview')
+    await router.push('/de-de/title-test')
+    expect(document.title).toBe('Folia-Versionsübersicht')
 
     document.title = 'Page title'
     await Promise.resolve()
