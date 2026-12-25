@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import SearchHighlightedText from '@components/SearchHighlightedText.vue'
-import SearchResultIcon from '@components/SearchResultIcon.vue'
+import SearchHighlightedText from '@components/Search/SearchHighlightedText.vue'
+import SearchResultIcon from '@components/Search/SearchResultIcon.vue'
 import type { SearchResult, SearchResultGroup } from '@/search'
 import type { SearchSettings } from '@/types/search'
 

@@ -35,6 +35,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@assets': fileURLToPath(new URL('./src/assets', import.meta.url)),
       '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '@composables': fileURLToPath(new URL('./src/composables', import.meta.url)),
       '@config': fileURLToPath(new URL('./src/config', import.meta.url)),
       '@css': fileURLToPath(new URL('./src/css', import.meta.url)),
       '@lang': fileURLToPath(new URL('./src/lang', import.meta.url)),

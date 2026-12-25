@@ -5,8 +5,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { Cog6ToothIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { searchConfig } from '@config/search'
-import SearchResultsList from '@components/SearchResultsList.vue'
-import SearchSettingsPanel from '@components/SearchSettingsPanel.vue'
+import SearchResultsList from '@components/Search/SearchResultsList.vue'
+import SearchSettingsPanel from '@components/Search/SearchSettingsPanel.vue'
 import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import {
   findSearchResults,

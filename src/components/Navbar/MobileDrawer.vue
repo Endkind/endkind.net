@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import { useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
-import SearchTrigger from '@components/SearchTrigger.vue'
+import SearchTrigger from '@components/Search/SearchTrigger.vue'
 import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
 import type { LinkedNavigationGroup, NavigationGroup, NavigationItem } from '@/types/navigation'
 

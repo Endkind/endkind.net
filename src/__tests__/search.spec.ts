@@ -5,9 +5,9 @@ import { createMemoryHistory, createRouter, type RouteRecordRaw } from 'vue-rout
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { searchConfig } from '@config/search'
 import { getLanguageBySlug } from '@config/language'
-import SearchResultIcon from '@components/SearchResultIcon.vue'
-import SearchDialog from '@components/SearchDialog.vue'
-import SearchHighlightedText from '@components/SearchHighlightedText.vue'
+import SearchResultIcon from '@components/Search/SearchResultIcon.vue'
+import SearchDialog from '@components/Search/SearchDialog.vue'
+import SearchHighlightedText from '@components/Search/SearchHighlightedText.vue'
 import router from '../router'
 import { localizedRouteTarget } from '@/router/language'
 import {
