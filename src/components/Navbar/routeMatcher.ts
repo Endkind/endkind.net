@@ -1,4 +1,5 @@
 import type { RouteLocationRaw, Router } from 'vue-router'
+import { stripLanguagePrefixes } from '@/router/language'
 
 export function resolveNavigationTarget(router: Router, target: RouteLocationRaw) {
   try {
@@ -10,5 +11,8 @@ export function resolveNavigationTarget(router: Router, target: RouteLocationRaw
 }
 
 export function matchesNavigationPath(router: Router, target: RouteLocationRaw, path: string) {
-  return resolveNavigationTarget(router, target)?.path === path
+  const targetPath = resolveNavigationTarget(router, target)?.path
+  return (
+    targetPath !== undefined && stripLanguagePrefixes(targetPath) === stripLanguagePrefixes(path)
+  )
 }

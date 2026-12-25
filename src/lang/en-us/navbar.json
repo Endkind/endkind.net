@@ -1,0 +1,20 @@
+{
+  "home": "Home",
+  "dockerMenuOnly": "Docker (menu only)",
+  "proxies": "Proxies",
+  "primaryNavigation": "Primary navigation",
+  "mobileNavigation": "Mobile navigation",
+  "openNavigation": "Open navigation",
+  "closeNavigation": "Close navigation",
+  "openMenu": "Open {label} menu",
+  "closeMenu": "Close {label} menu",
+  "backFrom": "Back from {label}",
+  "submenu": "submenu",
+  "navigationDivider": "Navigation divider",
+  "menuItems": "No menu items | One menu item | {count} menu items",
+  "selectTheme": "Select theme",
+  "themeMenu": "Theme",
+  "systemTheme": "System",
+  "selectLanguage": "Select language",
+  "languageMenu": "Language"
+}

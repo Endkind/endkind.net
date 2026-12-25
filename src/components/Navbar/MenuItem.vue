@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { RouterLink, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Divider from '@components/Navbar/Divider.vue'
 import Dropdown from '@components/Navbar/Dropdown.vue'
 import Icon from '@components/Navbar/Icon.vue'
 import { resolveNavigationTarget } from '@components/Navbar/routeMatcher'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { ExternalNavigationItem, NavigationDivider, NavigationItem } from '@/types/navigation'
 
 const props = withDefaults(
@@ -29,6 +33,24 @@ const emit = defineEmits<{
   openSubmenu: [item: Extract<NavigationItem, { children: readonly NavigationItem[] }>, id: string]
 }>()
 const router = useRouter()
+const route = useRoute()
+const { t } = useI18n()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
+
+function displayLabel(item: NavigationItem) {
+  if ('labelKey' in item && item.labelKey) {
+    return t(item.labelKey)
+  }
+  return 'label' in item ? (item.label ?? '') : ''
+}
+
+function getTarget(item: NavigationItem) {
+  return 'to' in item && item.to
+    ? localizedRouteTarget(router, item.to, currentLanguage.value)
+    : undefined
+}
 
 function isDivider(item: NavigationItem): item is NavigationDivider {
   return 'type' in item && item.type === 'divider'
@@ -46,7 +68,7 @@ function isExternal(item: NavigationItem): item is ExternalNavigationItem {
 
 function hasAvailableDestination(item: NavigationItem): boolean {
   return (
-    'to' in item && item.to !== undefined && resolveNavigationTarget(router, item.to) !== undefined
+    getTarget(item) !== undefined && resolveNavigationTarget(router, getTarget(item)!) !== undefined
   )
 }
 
@@ -90,7 +112,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
         :icon="props.item.icon"
         :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
       />
-      <span class="min-w-0 break-words">{{ props.item.label }}</span>
+      <span class="min-w-0 break-words">{{ displayLabel(props.item) }}</span>
     </a>
     <span
       v-if="desktop && topLevel && props.activeNavigationId === props.itemId"
@@ -106,7 +128,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
   >
     <RouterLink
       v-if="hasAvailableDestination(props.item)"
-      :to="props.item.to"
+      :to="getTarget(props.item)!"
       custom
       v-slot="{ href, navigate, isActive }"
     >
@@ -125,7 +147,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
           :icon="props.item.icon"
           :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
         />
-        <span class="min-w-0 break-words">{{ props.item.label }}</span>
+        <span class="min-w-0 break-words">{{ displayLabel(props.item) }}</span>
       </a>
     </RouterLink>
     <span
@@ -141,7 +163,7 @@ function navigateAndClose(navigate: (event?: MouseEvent) => unknown, event: Mous
         :icon="props.item.icon"
         :class="desktop ? 'size-4 shrink-0' : 'size-5 shrink-0'"
       />
-      <span class="min-w-0 break-words">{{ props.item.label }}</span>
+      <span class="min-w-0 break-words">{{ displayLabel(props.item) }}</span>
     </span>
     <span
       v-if="desktop && topLevel && props.activeNavigationId === props.itemId"

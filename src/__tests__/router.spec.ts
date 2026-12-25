@@ -5,6 +5,7 @@ import router from '../router'
 const initialTitle = document.title
 const initialFavicon =
   document.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute('href') ?? null
+const optionalLanguagePath = (path: string) => `/:language(de-de|en-us)?${path}`
 
 afterEach(() => {
   document.title = initialTitle
@@ -46,7 +47,7 @@ describe('router', () => {
 
   it('sets the route title once so page content can override it', async () => {
     router.addRoute({
-      path: '/title-test',
+      path: optionalLanguagePath('/title-test'),
       name: 'title-test',
       component: { render: () => null },
       meta: { title: 'Test' },
@@ -64,7 +65,7 @@ describe('router', () => {
 
   it('restores the default title when the next route has no title', async () => {
     router.addRoute({
-      path: '/untitled-test',
+      path: optionalLanguagePath('/untitled-test'),
       name: 'untitled-test',
       component: { render: () => null },
     })
@@ -77,13 +78,13 @@ describe('router', () => {
 
   it('sets the route favicon once so page content can override it, then restores the default', async () => {
     router.addRoute({
-      path: '/favicon-test',
+      path: optionalLanguagePath('/favicon-test'),
       name: 'favicon-test',
       component: { render: () => null },
       meta: { favicon: '/custom-favicon.ico' },
     })
     router.addRoute({
-      path: '/untitled-test',
+      path: optionalLanguagePath('/untitled-test'),
       name: 'untitled-test',
       component: { render: () => null },
     })
@@ -107,7 +108,7 @@ describe('router', () => {
 
   it('uses the centralized title and favicon defaults on routes without metadata', async () => {
     router.addRoute({
-      path: '/untitled-test',
+      path: optionalLanguagePath('/untitled-test'),
       name: 'untitled-test',
       component: { render: () => null },
     })

@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
+import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
 import MobileDrawer from '@components/Navbar/MobileDrawer.vue'
+import ThemeController from '@components/Navbar/ThemeController.vue'
+import LanguageSelector from '@components/Navbar/LanguageSelector.vue'
 import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
+import { dropdownOpenEventName } from '@/composables/dropdownEvents'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
 import { useNavigation } from '@/composables/useNavigation'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { NavigationItem } from '@/types/navigation'
 
 defineOptions({ name: 'SiteNavbar' })
@@ -19,6 +25,13 @@ const props = withDefaults(defineProps<{ siteName?: string; autoOpenActiveMenu?:
 const { navigation } = useNavigation()
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
+const homeTarget = computed(() =>
+  localizedRouteTarget(router, { name: 'index' }, currentLanguage.value),
+)
 const isOpen = ref(false)
 const closeMenuRequest = ref(0)
 const drawerId = useId()
@@ -82,6 +95,12 @@ function handlePointerDown(event: PointerEvent) {
   closeOpenMenus()
 }
 
+function handleDropdownOpen(event: Event) {
+  if ((event as CustomEvent<string>).detail !== 'navigation') {
+    closeOpenMenus()
+  }
+}
+
 watch(isOpen, async (open) => {
   await nextTick()
 
@@ -96,10 +115,12 @@ watch(isOpen, async (open) => {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener(dropdownOpenEventName, handleDropdownOpen)
   document.addEventListener('pointerdown', handlePointerDown)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener(dropdownOpenEventName, handleDropdownOpen)
   document.removeEventListener('pointerdown', handlePointerDown)
 })
 </script>
@@ -118,7 +139,7 @@ onBeforeUnmount(() => {
     <div class="drawer-content">
       <nav
         class="navbar min-h-16 border-b border-base-300 bg-base-100 px-4"
-        aria-label="Primary navigation"
+        :aria-label="t('navbar.primaryNavigation')"
       >
         <div class="navbar-start min-w-0 gap-2">
           <button
@@ -127,14 +148,14 @@ onBeforeUnmount(() => {
             type="button"
             :aria-expanded="isOpen"
             :aria-controls="`${drawerId}-side`"
-            :aria-label="isOpen ? 'Close navigation' : 'Open navigation'"
+            :aria-label="isOpen ? t('navbar.closeNavigation') : t('navbar.openNavigation')"
             @click="isOpen = !isOpen"
           >
             <XMarkIcon v-if="isOpen" class="size-5" aria-hidden="true" />
             <Bars3Icon v-else class="size-5" aria-hidden="true" />
           </button>
           <RouterLink
-            :to="{ name: 'index' }"
+            :to="homeTarget"
             class="site-home-link flex items-center gap-2 rounded-lg px-2 py-1 text-lg font-semibold hover:bg-base-200"
             @click="closeNavigation"
           >
@@ -155,7 +176,10 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="navbar-end gap-2">
-          <slot name="actions" />
+          <slot name="actions">
+            <ThemeController />
+            <LanguageSelector />
+          </slot>
         </div>
       </nav>
     </div>

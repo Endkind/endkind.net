@@ -17,6 +17,8 @@
       "@config/*": ["./src/config/*"],
       "@css": ["./src/css"],
       "@css/*": ["./src/css/*"],
+      "@lang": ["./src/lang"],
+      "@lang/*": ["./src/lang/*"],
       "@stores": ["./src/stores"],
       "@stores/*": ["./src/stores/*"],
       "@ts": ["./src/ts"],

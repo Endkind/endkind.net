@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { provide, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import MenuItem from '@components/Navbar/MenuItem.vue'
 import { menuDropdownScopeKey } from '@components/Navbar/menuScope'
 import type { NavigationItem } from '@/types/navigation'
@@ -24,6 +25,7 @@ const props = withDefaults(
     itemIdPrefix: 'root',
   },
 )
+const { t } = useI18n()
 
 const emit = defineEmits<{
   select: []
@@ -60,6 +62,7 @@ function itemId(index: number) {
           : 'flex w-full flex-col gap-1 p-0',
     ]"
     :data-menu-list="topLevel ? 'primary' : 'submenu'"
+    :aria-label="props.topLevel ? t('navbar.menuItems', props.items.length) : undefined"
   >
     <MenuItem
       v-for="(item, index) in props.items"
