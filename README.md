@@ -11,7 +11,7 @@ Deployment automation is managed outside this repository; no deployment workflow
 
 ## Third-Party Licenses
 
-Third-party dependency and bundled-asset licenses are collected in `licenses/`, with one lowercase `snake_case` directory per project or asset. Each directory contains the original `license.txt` and a `manifest.json` with project metadata; the fixed filename makes licenses discoverable for a future generated license page. These repository records are not currently copied into `dist/` or exposed by the production site.
+Third-party dependency and bundled-asset licenses are collected in `licenses/`, with one lowercase `snake_case` directory per project or asset. Each directory contains a `manifest.json` with project metadata and, where applicable, the original license as `license.txt`. Supplemental license notices, disclaimers, and asset-use terms go in an `additional/` subdirectory. These repository records are not currently copied into `dist/` or exposed by the production site.
 
 ## Requirements
 
