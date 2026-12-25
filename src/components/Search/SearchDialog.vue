@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { Cog6ToothIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/vue/24/outline'
@@ -27,7 +27,7 @@ import { readVisitCounts } from '@/search/visits'
 import type { SearchSettings } from '@/types/search'
 
 const props = defineProps<{ open: boolean }>()
-const emit = defineEmits<{ close: []; navigate: []; requestOpen: [] }>()
+const emit = defineEmits<{ close: []; navigate: [] }>()
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
@@ -188,29 +188,18 @@ async function openResult(result: SearchResult) {
   await router.push(target)
 }
 
-function handleGlobalKeydown(event: KeyboardEvent) {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault()
-    if (props.open) {
-      void nextTick(() => input.value?.focus())
-    } else {
-      emit('requestOpen')
-    }
-  } else if (event.key === 'Escape' && props.open) {
-    event.preventDefault()
-    emit('close')
-  }
-}
-
 onMounted(() => {
-  window.addEventListener('keydown', handleGlobalKeydown)
   void fetchPopularPageNames().then((names) => {
     popularNames.value = names
     suggestionVersion.value += 1
   })
 })
 
-onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKeydown))
+function focusInput() {
+  input.value?.focus()
+}
+
+defineExpose({ focusInput })
 </script>
 
 <template>

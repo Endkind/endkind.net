@@ -7,10 +7,9 @@ import Menu from '@components/Navbar/Menu.vue'
 import MobileDrawer from '@components/Navbar/MobileDrawer.vue'
 import ThemeController from '@components/Navbar/ThemeController.vue'
 import LanguageSelector from '@components/Navbar/LanguageSelector.vue'
-import SearchDialog from '@components/Search/SearchDialog.vue'
-import SearchTrigger from '@components/Search/SearchTrigger.vue'
+import Search from '@components/Search.vue'
 import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
-import { announceDropdownOpen, dropdownOpenEventName } from '@composables/dropdownEvents'
+import { dropdownOpenEventName } from '@composables/dropdownEvents'
 import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
 import { useNavigation } from '@composables/useNavigation'
@@ -39,8 +38,9 @@ const closeMenuRequest = ref(0)
 const drawerId = useId()
 const rootElement = ref<HTMLElement | null>(null)
 const menuButton = ref<HTMLButtonElement | null>(null)
-const searchIsOpen = ref(false)
-const restoreSearchFocusToMenu = ref(false)
+const searchComponent = ref<{ open: (source?: 'desktop' | 'mobile' | 'keyboard') => void } | null>(
+  null,
+)
 
 function isItemActive(item: NavigationItem): boolean {
   if ('type' in item) {
@@ -73,7 +73,7 @@ function closeNavigation() {
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || searchIsOpen.value || event.defaultPrevented) {
+  if (event.key !== 'Escape' || event.defaultPrevented) {
     return
   }
 
@@ -112,30 +112,13 @@ watch(isOpen, async (open) => {
     rootElement.value
       ?.querySelector<HTMLElement>('.drawer-side aside button, .drawer-side aside a')
       ?.focus()
-  } else if (!searchIsOpen.value) {
+  } else {
     menuButton.value?.focus()
   }
 })
 
-function openSearch(source: 'desktop' | 'mobile' | 'keyboard') {
-  restoreSearchFocusToMenu.value = source === 'mobile' || (source === 'keyboard' && isOpen.value)
-  closeNavigation()
-  announceDropdownOpen('search')
-  searchIsOpen.value = true
-}
-
-async function closeSearch(navigating = false) {
-  searchIsOpen.value = false
-  if (navigating) {
-    return
-  }
-
-  await nextTick()
-  if (restoreSearchFocusToMenu.value) {
-    menuButton.value?.focus()
-  } else {
-    rootElement.value?.querySelector<HTMLButtonElement>('[data-search-trigger="desktop"]')?.focus()
-  }
+function openMobileSearch() {
+  searchComponent.value?.open('mobile')
 }
 
 onMounted(() => {
@@ -201,7 +184,12 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="navbar-end gap-2">
-          <SearchTrigger class="hidden lg:inline-flex" @open="openSearch('desktop')" />
+          <Search
+            ref="searchComponent"
+            class="hidden lg:inline-flex"
+            :mobile-focus-target="menuButton"
+            @opened="closeNavigation"
+          />
           <slot name="actions">
             <ThemeController />
             <LanguageSelector />
@@ -218,13 +206,7 @@ onBeforeUnmount(() => {
       :auto-open-active-menu="props.autoOpenActiveMenu"
       @close="closeNavigation"
       @select="closeNavigation"
-      @open-search="openSearch('mobile')"
-    />
-    <SearchDialog
-      :open="searchIsOpen"
-      @close="closeSearch()"
-      @navigate="closeSearch(true)"
-      @request-open="openSearch('keyboard')"
+      @open-search="openMobileSearch"
     />
   </div>
 </template>

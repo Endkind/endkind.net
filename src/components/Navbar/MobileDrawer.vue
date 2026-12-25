@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import { useRoute, useRouter } from 'vue-router'
 import Menu from '@components/Navbar/Menu.vue'
-import SearchTrigger from '@components/Search/SearchTrigger.vue'
+import Search from '@components/Search.vue'
 import { matchesNavigationPath } from '@components/Navbar/routeMatcher'
 import type { LinkedNavigationGroup, NavigationGroup, NavigationItem } from '@/types/navigation'
 
@@ -129,7 +129,7 @@ async function goBack() {
       :aria-label="t('navbar.mobileNavigation')"
       :data-navigation-view-depth="menuStack.length"
     >
-      <SearchTrigger mobile class="mb-2" @open="emit('openSearch')" />
+      <Search mobile class="mb-2" @request-open="emit('openSearch')" />
       <div class="divider my-2" aria-hidden="true" />
       <template v-if="menuStack.length > 0">
         <button
