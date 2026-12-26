@@ -30,6 +30,15 @@ describe('licenses', () => {
     expect(await loadLicenseDetails('tailwindcss-vite')).toBeUndefined()
   })
 
+  it('includes the markdown-it dependency with its package metadata', async () => {
+    expect(await loadLicenseDetails('markdown_it')).toMatchObject({
+      slug: 'markdown_it',
+      name: 'markdown-it',
+      repository: 'https://github.com/markdown-it/markdown-it',
+      license: 'MIT',
+    })
+  })
+
   it('loads only the requested detail content without changing its raw text', async () => {
     const details = await loadLicenseDetails('simple_icons')
 
