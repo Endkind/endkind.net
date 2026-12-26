@@ -1,5 +1,28 @@
 @import 'tailwindcss';
-@import 'JetBrains_Mono.css';
+@import 'font/Inter.css';
+@import 'font/JetBrainsMono.css';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
 
 @plugin "daisyui" {
   themes:
