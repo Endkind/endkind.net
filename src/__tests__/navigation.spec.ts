@@ -278,49 +278,30 @@ describe('navigation', () => {
     wrapper.unmount()
   })
 
-  it('configures the requested navigation variants and shared Docker destinations', async () => {
+  it('configures Docker navigation and shared destinations', async () => {
     expect(defaultSiteName).toBe('Endkind Ender')
     expect(defaultSiteFavicon).toBe('/favicon.png')
-    expect(defaultNavigation.map((item) => item.label)).toEqual([
-      'Startseite',
-      'Docker',
-      'Docker (nur Menü)',
-      'GitHub',
-    ])
+    expect(defaultNavigation.map((item) => item.label)).toEqual(['Startseite', 'Docker', 'GitHub'])
 
-    const linkedDockerGroup = defaultNavigation[1]
-    const menuOnlyDockerGroup = defaultNavigation[2]
-    expect(
-      linkedDockerGroup && 'to' in linkedDockerGroup ? linkedDockerGroup.to : undefined,
-    ).toEqual({ name: 'Docker' })
-    expect(linkedDockerGroup && 'children' in linkedDockerGroup).toBe(true)
-    expect(menuOnlyDockerGroup && 'to' in menuOnlyDockerGroup).toBe(false)
-    expect(menuOnlyDockerGroup && 'children' in menuOnlyDockerGroup).toBe(true)
+    const dockerGroup = defaultNavigation[1]
+    expect(dockerGroup && 'to' in dockerGroup ? dockerGroup.to : undefined).toEqual({
+      name: 'Docker',
+    })
+    expect(dockerGroup && 'children' in dockerGroup).toBe(true)
 
-    if (
-      !linkedDockerGroup ||
-      !('children' in linkedDockerGroup) ||
-      !menuOnlyDockerGroup ||
-      !('children' in menuOnlyDockerGroup)
-    ) {
-      throw new Error('Expected both Docker navigation groups to contain children')
+    if (!dockerGroup || !('children' in dockerGroup)) {
+      throw new Error('Expected the Docker navigation group to contain children')
     }
 
-    const linkedChildren = linkedDockerGroup.children.filter((item) => !('type' in item))
-    const menuOnlyChildren = menuOnlyDockerGroup.children.filter((item) => !('type' in item))
-    expect(menuOnlyChildren).toEqual(linkedChildren)
-    expect(linkedDockerGroup.children.map((item) => item.label ?? '')).toEqual([
+    expect(dockerGroup.children.map((item) => item.label ?? '')).toEqual([
       'PaperMC',
       'Folia',
       'Proxys',
       'Waterfall',
       'Velocity',
     ])
-    expect(
-      menuOnlyDockerGroup.children.map((item) => ('label' in item ? item.label : undefined)),
-    ).toEqual(['PaperMC', 'Folia', undefined, 'Waterfall', 'Velocity'])
 
-    const github = defaultNavigation[3]
+    const github = defaultNavigation[2]
     expect(github && 'href' in github ? github.href : undefined).toBe('https://github.com/Endkind')
 
     const drawer = wrapper.find('.drawer-side aside')
@@ -331,18 +312,11 @@ describe('navigation', () => {
     expect(drawer.findAll('[role="separator"]')).toHaveLength(1)
     expect(wrapper.findAll('[role="separator"][aria-label="Proxies"]')).toHaveLength(1)
     await drawer.find('[data-navigation-back]').trigger('click')
-    await drawer.find('button[aria-label="Open Docker (menu only) menu"]').trigger('click')
-    expect(drawer.findAll('[role="separator"]')).toHaveLength(1)
 
     await desktopMenu.find('button[aria-label="Open Docker menu"]').trigger('click')
     const linkedToggle = desktopMenu.find('button[aria-label="Close Docker menu"]')
-    await desktopMenu.find('button[aria-label="Open Docker (menu only) menu"]').trigger('click')
-    expect(linkedToggle.attributes('aria-expanded')).toBe('false')
-    expect(desktopMenu.findAll('[data-menu-bridge]')).toHaveLength(1)
-
-    await drawer.find('[data-navigation-back]').trigger('click')
-    await wrapper.find('.navbar-start > button').trigger('click')
-    await desktopMenu.find('button[aria-label="Close Docker (menu only) menu"]').trigger('click')
+    expect(linkedToggle.attributes('aria-expanded')).toBe('true')
+    await linkedToggle.trigger('click')
 
     const destinations = [
       { path: '/docker/folia', name: 'Docker - Folia' },
@@ -581,22 +555,19 @@ describe('navigation', () => {
     expect(toggle.attributes('aria-expanded')).toBe('true')
   })
 
-  it('keeps only one desktop dropdown open on a menu level and marks the first active group', async () => {
+  it('marks the Docker dropdown active on its route', async () => {
     await router.push('/docker/folia')
     await flushPromises()
 
     const desktopGroups = wrapper.findAll('.navbar-center [data-navigation-entry]')
-    const linkedGroup = desktopGroups[0]
-    const menuOnlyGroup = desktopGroups[1]
-    expect(linkedGroup?.attributes('data-active-route')).toBe('true')
-    expect(menuOnlyGroup?.attributes('data-active-route')).toBeUndefined()
+    expect(desktopGroups).toHaveLength(1)
+    const dockerGroup = desktopGroups[0]
+    expect(dockerGroup?.attributes('data-active-route')).toBe('true')
     expect(wrapper.findAll('.navbar-center [data-active-indicator]')).toHaveLength(1)
 
-    await linkedGroup?.trigger('pointerenter', { pointerType: 'mouse' })
-    await menuOnlyGroup?.trigger('pointerenter', { pointerType: 'mouse' })
+    await dockerGroup?.trigger('pointerenter', { pointerType: 'mouse' })
     expect(wrapper.findAll('.navbar-center [data-menu-bridge]')).toHaveLength(1)
-    expect(linkedGroup?.find('[data-navigation-toggle]').attributes('aria-expanded')).toBe('false')
-    expect(menuOnlyGroup?.find('[data-navigation-toggle]').attributes('aria-expanded')).toBe('true')
+    expect(dockerGroup?.find('[data-navigation-toggle]').attributes('aria-expanded')).toBe('true')
     expect(wrapper.findAll('.navbar-center [data-active-indicator]')).toHaveLength(1)
   })
 
@@ -621,7 +592,7 @@ describe('navigation', () => {
     expect(router.currentRoute.value.path).toBe('/docker/velocity')
   })
 
-  it('keeps the split dropdown unframed and aligns both drawer group arrows', async () => {
+  it('keeps the split dropdown unframed and aligns the drawer group arrow', async () => {
     const desktopGroup = wrapper.find('.navbar-center [data-navigation-entry]')
     const desktopFrame = desktopGroup.find('[data-split-navigation]')
     expect(desktopFrame.exists()).toBe(true)
@@ -650,31 +621,25 @@ describe('navigation', () => {
 
     const drawer = wrapper.find('.drawer-side aside')
     const mobileGroups = drawer.findAll('[data-navigation-toggle]')
-    expect(mobileGroups).toHaveLength(2)
+    expect(mobileGroups).toHaveLength(1)
     const splitMobileToggle = mobileGroups[0]
-    const menuMobileToggle = mobileGroups[1]
     const mobileFrame = drawer.find('[data-split-navigation]')
     expect(mobileFrame.classes()).toContain('w-full')
     expect(mobileFrame.find('a[href="/docker"]').classes()).toContain('flex-1')
     expect(splitMobileToggle?.classes()).toContain('min-w-12')
     expect(splitMobileToggle?.attributes('data-submenu-arrow')).toBe('right')
-    expect(menuMobileToggle?.classes()).toContain('w-full')
-    expect(menuMobileToggle?.classes()).toContain('justify-between')
-    expect(menuMobileToggle?.attributes('data-submenu-arrow')).toBe('right')
-
     const mobileRowTargets = [
       drawer.find('[data-navigation-id="root.0"] a'),
       drawer.find('[data-navigation-id="root.1"] a'),
       splitMobileToggle,
-      menuMobileToggle,
-      drawer.find('[data-navigation-id="root.3"] a'),
+      drawer.find('[data-navigation-id="root.2"] a'),
     ]
     for (const target of mobileRowTargets) {
       expect(target?.classes()).toContain('min-h-12')
     }
   })
 
-  it('keeps dividers structural and renders the unlabeled divider as a solid rule', async () => {
+  it('keeps the labeled divider structural', async () => {
     const dividerItems = wrapper.findAll('[role="separator"]')
     expect(dividerItems).toHaveLength(0)
 
@@ -689,18 +654,6 @@ describe('navigation', () => {
     expect(divider?.attributes('tabindex')).toBeUndefined()
     expect(divider?.find('a, button').exists()).toBe(false)
     expect(divider?.find('[data-divider-rule]').classes()).toContain('select-none')
-
-    await drawer.find('[data-navigation-back]').trigger('click')
-    await drawer
-      .find(
-        '[data-navigation-entry] [data-navigation-toggle][aria-label="Open Docker (menu only) menu"]',
-      )
-      .trigger('click')
-    const plainDivider = drawer.find('[data-navigation-divider="plain"]')
-    expect(plainDivider.exists()).toBe(true)
-    expect(plainDivider.attributes('tabindex')).toBeUndefined()
-    expect(plainDivider.find('a, button').exists()).toBe(false)
-    expect(plainDivider.find('[data-divider-rule]').classes()).toContain('gap-0')
   })
 
   it('closes the drawer and expanded groups with Escape and closes menus outside', async () => {
