@@ -1,7 +1,0 @@
-{
-  "name": "Vue Router",
-  "description": "The official router for Vue.js.",
-  "website": "https://router.vuejs.org/",
-  "repository": "https://github.com/vuejs/router",
-  "license": "MIT"
-}

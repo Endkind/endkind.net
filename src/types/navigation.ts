@@ -1,17 +1,8 @@
-import type { Component } from 'vue'
-import type { SimpleIcon as SimpleIconData } from 'simple-icons'
 import type { RouteLocationRaw } from 'vue-router'
+import type { IconProviders, IconVariant } from '@/types/icon'
 
-export interface NavigationIconProviders {
-  heroicon: Component
-  simpleIcon: Pick<SimpleIconData, 'title' | 'path'>
-}
-
-export type NavigationIcon = {
-  [Provider in keyof NavigationIconProviders]: Pick<NavigationIconProviders, Provider> & {
-    [Other in Exclude<keyof NavigationIconProviders, Provider>]?: never
-  }
-}[keyof NavigationIconProviders]
+export type NavigationIconProviders = Pick<IconProviders, 'heroicon' | 'simpleIcon'>
+export type NavigationIcon = IconVariant<'heroicon' | 'simpleIcon'>
 
 interface NavigationItemBase {
   label: string

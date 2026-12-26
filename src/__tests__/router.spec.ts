@@ -33,6 +33,7 @@ describe('router', () => {
     const destinations = [
       { name: 'index', path: '/' },
       { name: 'Docker', path: '/docker' },
+      { name: 'Licenses', path: '/licenses' },
       { name: 'Docker - PaperMC', path: '/docker/papermc' },
       { name: 'Docker - Folia', path: '/docker/folia' },
       { name: 'Docker - Waterfall', path: '/docker/waterfall' },
@@ -74,6 +75,18 @@ describe('router', () => {
         expect(page?.name).toBe(destination.name)
         expect(page?.components?.default).toBeDefined()
       }
+    }
+  })
+
+  it('resolves the license overview and exact underscore slug directly', () => {
+    expect(router.resolve('/licenses').name).toBe('Licenses')
+
+    for (const language of ['de-de', 'en-us']) {
+      const resolved = router.resolve(`/${language}/licenses/tailwindcss_vite`)
+
+      expect(resolved.name).toBe('License details')
+      expect(resolved.params.slug).toBe('tailwindcss_vite')
+      expect(resolved.matched[resolved.matched.length - 1]?.components?.default).toBeDefined()
     }
   })
 
