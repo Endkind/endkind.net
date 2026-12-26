@@ -3,7 +3,7 @@ import type { SimpleIcon as SimpleIconData } from 'simple-icons'
 
 withDefaults(
   defineProps<{
-    icon: Pick<SimpleIconData, 'title' | 'path'>
+    icon: Pick<SimpleIconData, 'title' | 'path'> & Partial<Pick<SimpleIconData, 'hex'>>
     size?: number | string
     color?: string
   }>(),

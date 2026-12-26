@@ -1,0 +1,15 @@
+{
+  "title": "Open-Source-Lizenzen",
+  "description": "Lizenzen der Bibliotheken, Werkzeuge und Ressourcen, die auf dieser Website verwendet werden.",
+  "loading": "Lizenzen werden geladen …",
+  "loadError": "Die Lizenzinformationen konnten nicht geladen werden.",
+  "resultsCount": "Keine Lizenzen | Eine Lizenz | {count} Lizenzen",
+  "backToOverview": "Zurück zur Lizenzübersicht",
+  "website": "Webseite",
+  "repository": "Repository",
+  "licenseText": "Vollständiger Lizenztext",
+  "copyLicenseText": "Lizenztext kopieren",
+  "copied": "Lizenztext wurde in die Zwischenablage kopiert.",
+  "copyFailed": "Der Lizenztext konnte nicht in die Zwischenablage kopiert werden.",
+  "additionalDocuments": "Zusätzliche Dokumente"
+}

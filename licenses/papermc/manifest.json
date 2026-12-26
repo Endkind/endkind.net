@@ -1,7 +1,0 @@
-{
-  "name": "PaperMC",
-  "description": "PaperMC-related SVG assets in public/favicon/docker/papermc.svg, velocity.svg, waterfall.svg, and folia.svg; asset terms differ from the website source-code license.",
-  "website": "https://papermc.io/",
-  "repository": "https://github.com/PaperMC/website",
-  "license": "MIT (website repository; see additional/asset-terms.md for asset-specific terms)"
-}

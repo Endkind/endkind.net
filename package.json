@@ -19,6 +19,7 @@
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
+    "markdown-it": "^15.2.1",
     "pinia": "^4.0.3",
     "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5",

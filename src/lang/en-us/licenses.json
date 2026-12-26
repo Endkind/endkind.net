@@ -1,0 +1,15 @@
+{
+  "title": "Open-source licenses",
+  "description": "Licenses for the libraries, tools, and resources used on this website.",
+  "loading": "Loading licenses …",
+  "loadError": "The license information could not be loaded.",
+  "resultsCount": "No licenses | One license | {count} licenses",
+  "backToOverview": "Back to license overview",
+  "website": "Website",
+  "repository": "Repository",
+  "licenseText": "Full license text",
+  "copyLicenseText": "Copy license text",
+  "copied": "License text copied to the clipboard.",
+  "copyFailed": "The license text could not be copied to the clipboard.",
+  "additionalDocuments": "Additional documents"
+}
