@@ -7,7 +7,7 @@ const route: RouteRecordRaw = {
   component: Page,
   meta: {
     titleKey: 'docker.waterfall.title',
-    favicon: '/favicon/docker/waterfall.svg',
+    favicon: '/img/docker/waterfall.svg',
     tags: ['minecraft', 'proxy', 'docker'],
   },
 }

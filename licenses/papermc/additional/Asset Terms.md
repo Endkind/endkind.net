@@ -2,10 +2,10 @@
 
 The following PaperMC-related SVG assets are present in this repository:
 
-- `public/favicon/docker/papermc.svg` — PaperMC logomark.
-- `public/favicon/docker/velocity.svg` — based on the `velocity.svg` asset in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/velocity.svg).
-- `public/favicon/docker/waterfall.svg` — identical to `waterfall-white.svg` in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/waterfall-white.svg). PaperMC described that file as a generic water-drop icon used for Waterfall, not as the Waterfall logo ([commit](https://github.com/PaperMC/website/commit/7973764)).
-- `public/favicon/docker/folia.svg` — based on the `folia.svg` asset in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/folia.svg).
+- `../../../public/img/docker` — PaperMC logomark.
+- `../../../public/img/docker` — based on the `velocity.svg` asset in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/velocity.svg).
+- `../../../public/img/docker` — identical to `waterfall-white.svg` in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/waterfall-white.svg). PaperMC described that file as a generic water-drop icon used for Waterfall, not as the Waterfall logo ([commit](https://github.com/PaperMC/website/commit/7973764)).
+- `../../../public/img/docker` — based on the `folia.svg` asset in the [PaperMC website repository](https://github.com/PaperMC/website/blob/main/src/assets/brand/folia.svg).
 
 ## PaperMC Logomark
 

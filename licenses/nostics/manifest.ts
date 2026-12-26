@@ -7,8 +7,8 @@ export default {
   repository: 'https://github.com/vercel-labs/nostics',
   license: 'MIT',
   icon: {
-    externalImage: {
-      src: 'https://raw.githubusercontent.com/vercel-labs/nostics/refs/heads/main/docs/public/nostics.svg',
+    localImage: {
+      src: '/img/licenses/nostics.svg',
       alt: 'nostics',
     },
   },

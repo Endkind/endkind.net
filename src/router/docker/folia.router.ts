@@ -7,7 +7,7 @@ const route: RouteRecordRaw = {
   component: Page,
   meta: {
     titleKey: 'docker.folia.title',
-    favicon: '/favicon/docker/folia.svg',
+    favicon: '/img/docker/folia.svg',
     tags: ['minecraft', 'server', 'docker'],
   },
 }

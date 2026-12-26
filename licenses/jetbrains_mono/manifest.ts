@@ -7,8 +7,8 @@ export default {
   repository: 'https://github.com/JetBrains/JetBrainsMono',
   license: 'OFL-1.1',
   icon: {
-    externalImage: {
-      src: 'https://github.com/JetBrains.png',
+    localImage: {
+      src: '/img/licenses/jetbrains.png',
       alt: 'JetBrains',
     },
   },
