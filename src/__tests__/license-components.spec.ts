@@ -1,10 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { siVuedotjs } from 'simple-icons'
 import AdditionalLicenseDocuments from '@components/AdditionalLicenseDocuments.vue'
 import LicenseIcon from '@components/LicenseIcon.vue'
 import RepositoryIcon from '@components/RepositoryIcon.vue'
+import LicenseDetailPage from '@/pages/licenses/Detail.vue'
 import LicenseIndexPage from '@/pages/licenses/Index.vue'
 import * as licenseService from '@/services/licenses'
 
@@ -126,5 +128,62 @@ describe('license components', () => {
     expect(licenseBadge?.classes()).toEqual(
       expect.arrayContaining(['h-auto', 'max-w-full', 'whitespace-normal', 'font-mono']),
     )
+  })
+
+  it('keeps the license overview link in the current language', async () => {
+    vi.spyOn(licenseService, 'loadLicenseDetails').mockResolvedValue({
+      slug: 'papermc',
+      name: 'PaperMC',
+      description: 'PaperMC project assets.',
+      license: 'MIT',
+      licenseText: 'MIT License',
+      additionalDocuments: [],
+    })
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        {
+          path: '/:language(de-de|en-us)?/licenses',
+          name: 'Licenses',
+          component: { template: '' },
+        },
+        {
+          path: '/:language(de-de|en-us)?/licenses/:slug',
+          name: 'License details',
+          component: LicenseDetailPage,
+        },
+      ],
+    })
+    await router.push('/de-de/licenses/papermc')
+    await router.isReady()
+    const i18n = createI18n({
+      legacy: false,
+      locale: 'en-US',
+      messages: {
+        'en-US': {
+          licenses: {
+            backToOverview: 'Back to licenses',
+            loading: 'Loading',
+            loadError: 'Could not load license',
+            licenseText: 'License text',
+            copyLicenseText: 'Copy license text',
+          },
+        },
+      },
+    })
+    const wrapper = mount(LicenseDetailPage, {
+      global: {
+        plugins: [router, i18n],
+        stubs: {
+          Navbar: true,
+          AdditionalLicenseDocuments: true,
+          LicenseIcon: true,
+          RepositoryIcon: true,
+        },
+      },
+    })
+    await flushPromises()
+
+    expect(wrapper.get('a.btn-ghost').attributes('href')).toBe('/de-de/licenses')
   })
 })

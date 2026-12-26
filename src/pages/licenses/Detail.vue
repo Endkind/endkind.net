@@ -1,19 +1,28 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { ArrowLeftIcon, ClipboardDocumentIcon, GlobeAltIcon } from '@heroicons/vue/24/outline'
 import { useI18n } from 'vue-i18n'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AdditionalLicenseDocuments from '@components/AdditionalLicenseDocuments.vue'
 import LicenseIcon from '@components/LicenseIcon.vue'
 import Navbar from '@components/Navbar.vue'
 import RepositoryIcon from '@components/RepositoryIcon.vue'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { loadLicenseDetails } from '@/services/licenses'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { LicenseDetails } from '@/types/license'
 
 defineOptions({ name: 'LicenseDetailPage' })
 
 const route = useRoute()
+const router = useRouter()
 const { t } = useI18n()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
+const overviewTarget = computed(() =>
+  localizedRouteTarget(router, { name: 'Licenses' }, currentLanguage.value),
+)
 const license = ref<LicenseDetails>()
 const isLoading = ref(true)
 const hasLoadError = ref(false)
@@ -69,7 +78,7 @@ async function copyLicenseText() {
 <template>
   <Navbar />
   <main class="mx-auto w-full max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-    <RouterLink :to="{ name: 'Licenses' }" class="btn btn-ghost w-fit">
+    <RouterLink :to="overviewTarget" class="btn btn-ghost w-fit">
       <ArrowLeftIcon class="size-5" aria-hidden="true" />
       {{ t('licenses.backToOverview') }}
     </RouterLink>
