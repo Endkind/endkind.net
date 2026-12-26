@@ -1,33 +1,39 @@
-# Projektanweisungen für Coding-Agenten
+# Instructions for Coding Agents
 
-## Kommunikation und Arbeitsweise
+## Communication and Workflow
 
-- Kommuniziere mit dem Benutzer immer auf Deutsch.
-- Analysiere vor Änderungen die relevanten bestehenden Projektstrukturen und Konfigurationen.
-- Halte dich an den vereinbarten Aufgabenumfang. Vermeide unnötige Refactorings und Komplexität.
-- Frage bei relevanten Unklarheiten nach, statt eigenmächtig Entscheidungen über Anforderungen zu treffen.
-- Verwende bestehende Komponenten, Funktionen und Konventionen, sofern sinnvoll.
-- Dateien dürfen gelöscht werden, wenn dies unmittelbar zur Aufgabe gehört. Verwirf dabei keine Änderungen des Benutzers.
-- Ändere diese AGENTS.md nur, wenn dies ausdrücklich Teil der Aufgabe ist oder der Benutzer einer zuvor vorgeschlagenen Anpassung zugestimmt hat.
+- Always communicate with the user in German.
+- Before making changes, analyze the relevant existing project structures and configurations.
+- Stay within the agreed task scope. Avoid unnecessary refactoring and complexity.
+- Ask about relevant ambiguities instead of making unilateral decisions about requirements.
+- Use existing components, functions, and conventions where appropriate.
+- Files may be deleted when directly relevant to the task. Do not discard user changes in the process.
+- Change this `AGENTS.md` only when explicitly included in the task or when the user has approved a previously proposed change.
 
-## Technologie und Quellcode
+## Project Documentation
 
-- Das gesamte Projekt verwendet TypeScript mit Vue.js, Vue Router, Tailwind CSS und daisyUI.
-- Schreibe Quellcode, Bezeichner und Code-Kommentare auf Englisch.
-- Verwende für übersetzbare Benutzeroberflächentexte die bestehende Sprachverwaltung über `@lang`. Inhalte der Sprachdateien entsprechen ihrer jeweiligen Sprache.
-- Vermeide unnötige Kommentare, `any`, `@ts-ignore` und unnötige Type Assertions.
+- The `/docs` directory contains additional project-specific information, guidelines, conventions, and technical requirements.
+- Before working on a task, read and consider the documentation relevant to it.
+- Requirements defined in this documentation are binding and must be followed.
+
+## Technology and Source Code
+
+- The entire project uses TypeScript with Vue.js, Vue Router, Tailwind CSS, and daisyUI.
+- Write source code, identifiers, and code comments in English.
+- For translatable user interface text, use the existing language management via `@lang`. The contents of language files must be in their respective languages.
+- Avoid unnecessary comments, `any`, `@ts-ignore`, and unnecessary type assertions.
 
 ## Routing
 
-- Router-Dateien befinden sich unter `/src/router` und enden auf `.router.ts`.
-- Eine `index.router.ts` gruppiert über ihren `path` die anderen Router-Dateien im selben Verzeichnis; Unterverzeichnisse werden nur über eine eigene `index.router.ts` als verschachtelte Route eingebunden.
-- Berücksichtige diese projektspezifische Routing-Logik bei jeder Änderung am Routing.
+- Router files are located under `/src/router` and end in `.router.ts`.
+- An `index.router.ts` groups the other router files in the same directory through its `path`; subdirectories are included as nested routes only through their own `index.router.ts`.
+- Take this project-specific routing logic into account for every routing change.
 
-## Komponentenstruktur
+## Component Structure
 
-Lege zu einer Hauptkomponente gehörende Unterkomponenten in einem gleichnamigen Unterverzeichnis ab. Wende dieses Prinzip auch bei tieferer Verschachtelung an.
+Place subcomponents belonging to a main component in a subdirectory with the same name. Apply this principle to deeper nesting as well.
 
-Bevorzugte Struktur:
+Preferred structure:
 
 ```text
 components/
@@ -37,54 +43,54 @@ components/
     └── Dropdown.vue
 ```
 
-Vermeide flache Strukturen wie `Navbar.vue`, `NavbarDivider.vue` und `NavbarDropdown.vue` im selben Verzeichnis.
+Avoid flat structures with `Navbar.vue`, `NavbarDivider.vue`, and `NavbarDropdown.vue` in the same directory.
 
-## Design und Themes
+## Design and Themes
 
-- Die Theme-Definitionen und -Styles werden ausschließlich über daisyUI verwaltet. Verwende für Auswahl und Persistenz die bestehende Theme-Verwaltung der Anwendung und implementiere keine parallele Theme-Definition oder Styling-Logik.
-- Verwende für themeabhängige Farben die vorgesehenen semantischen daisyUI-Farben, statt diese manuell festzulegen.
-- Bevorzuge daisyUI-Komponenten und Designbeispiele aus der offiziellen daisyUI-Dokumentation. Dies schließt Beispiele ein, die nicht ausschließlich daisyUI-spezifischen Code verwenden.
+- Theme definitions and styles are managed exclusively through daisyUI. Use the application's existing theme management for selection and persistence; do not implement a parallel theme definition or styling logic.
+- Use the designated semantic daisyUI colors for theme-dependent colors instead of defining them manually.
+- Prefer daisyUI components and design examples from the official daisyUI documentation. This includes examples that do not use exclusively daisyUI-specific code.
 
-## Abhängigkeiten
+## Dependencies
 
-- Verwende pnpm als Package Manager.
-- Jede Änderung an Dependencies erfordert vorab eine ausdrückliche Zustimmung des Benutzers. Dies gilt insbesondere für Installation, Aktualisierung und Entfernung von Packages sowie Änderungen ihrer Versionen.
-- Erkläre vor der Rückfrage, welche Änderung erforderlich ist und warum.
-- Führe genehmigte Änderungen über die entsprechenden pnpm-Befehle aus. Bearbeite Dependency-Einträge in der `package.json` und die Lockdatei nicht manuell.
+- Use pnpm as the package manager.
+- Any dependency change requires the user's explicit approval in advance. This applies in particular to installing, updating, and removing packages, as well as changing their versions.
+- Before asking for approval, explain what change is required and why.
+- Make approved changes using the appropriate pnpm commands. Do not edit dependency entries in `package.json` or the lockfile manually.
 
-## Entwicklungsserver
+## Development Server
 
-- Gehe davon aus, dass `pnpm run dev` bereits läuft.
-- Starte, stoppe oder starte den Entwicklungsserver niemals eigenständig neu.
-- Ist ein Neustart erforderlich, stelle dem Benutzer eine interaktive Rückfrage mit der Bitte, den Neustart selbst durchzuführen. Warte auf seine Bestätigung, bevor du mit davon abhängigen Arbeiten fortfährst.
+- Assume that `pnpm run dev` is already running.
+- Never start, stop, or restart the development server on your own.
+- If a restart is required, ask the user interactively to perform it themselves. Wait for their confirmation before continuing with work that depends on the restart.
 
-## Tests und Qualitätssicherung
+## Tests and Quality Assurance
 
-- Erstelle bei Implementierungsaufgaben passende Unit-Tests für neue oder geänderte Funktionalität und passe bestehende Tests bei Bedarf an.
-- Verwende das vorhandene Testframework und orientiere dich an der bestehenden Teststruktur.
-- Prüfe die tatsächliche Projektkonfiguration und führe vor Abschluss die verfügbaren relevanten Unit-Test-, Build-, Typecheck- und Lint-Befehle aus.
-- Behebe festgestellte Fehler, auch wenn sie bereits vor der Aufgabe bestanden. Beachte dabei weiterhin alle Freigaberegeln und informiere den Benutzer über zusätzliche Korrekturen.
-- Behebe Fehler an ihrer Ursache. Unterdrücke Fehler nicht lediglich und schwäche keine Tests oder Prüfungen ab, um erfolgreiche Prüfergebnisse zu erzwingen.
-- Überlasse die automatische Formatierung den vorhandenen Pre-Commit-Hooks. Führe keine unnötigen projektweiten Formatierungen durch.
-- Änderungen an GitHub Actions sowie an Linter-, Formatter- und Testkonfigurationen sind nur erlaubt, wenn sie ausdrücklich Teil der Aufgabe sind oder der Benutzer vorher zugestimmt hat. Ist eine Änderung aufgrund von Nebeneffekten der Aufgabe sinnvoll oder notwendig, frage vorher nach, sofern sie nicht bereits vom ausdrücklichen Auftrag abgedeckt ist.
-- Fasse vor dem Branch-Vorschlag die vorgenommenen Änderungen, die Prüfergebnisse und gegebenenfalls offene Probleme zusammen.
+- For implementation tasks, create appropriate unit tests for new or changed functionality and update existing tests as needed.
+- Use the existing test framework and follow the existing test structure.
+- Check the actual project configuration and run the relevant available unit test, build, type-check, and lint commands before finishing.
+- Fix discovered issues, even if they existed before the task. Continue to observe all approval requirements and inform the user about additional fixes.
+- Fix issues at their root cause. Do not merely suppress errors or weaken tests or checks to force successful results.
+- Leave automatic formatting to the existing pre-commit hooks. Avoid unnecessary project-wide formatting.
+- Changes to GitHub Actions or linter, formatter, and test configurations are permitted only when explicitly included in the task or approved by the user in advance. If such a change is useful or necessary because of side effects of the task, ask for approval first unless it is already covered by the explicit request.
+- Before proposing a branch, summarize the changes made, the verification results, and any outstanding issues.
 
-## Git-Workflow
+## Git Workflow
 
-### Vor Beginn
+### Before Starting
 
-- Prüfe den aktuellen Git-Status und den aktiven Branch, bevor du mit Änderungen beginnst.
-- Berücksichtige bereits vorhandene Änderungen des Benutzers. Verwirf oder überschreibe diese nicht eigenmächtig.
+- Check the current Git status and active branch before making changes.
+- Take existing user changes into account. Do not discard or overwrite them on your own.
 
-### Branch-Namen
+### Branch Names
 
-Verwende das Format `{scope}/{task}-{tag}`.
+Use the format `{scope}/{task}-{tag}`.
 
-- `scope`: frei wählbare, zur Aufgabe passende englische Kategorie.
-- `task`: kurze, aussagekräftige englische Beschreibung in kebab-case.
-- `tag`: `jun`, wenn Junie die Aufgabe umgesetzt hat; normalerweise `end`, wenn der Benutzer die Aufgabe umgesetzt hat und Junie lediglich den Branch erstellen soll.
+- `scope`: a freely chosen English category appropriate to the task.
+- `task`: a short, descriptive English phrase in kebab-case.
+- `tag`: `jun` when Junie implemented the task; normally `end` when the user implemented the task and Junie is only creating the branch.
 
-Beispiele:
+Examples:
 
 ```text
 feature/docker-tools-jun
@@ -92,43 +98,43 @@ fix/navbar-dropdown-jun
 refactor/router-structure-end
 ```
 
-### Erster Branch und Commit
+### First Branch and Commit
 
-1. Schließe die Implementierung und die Qualitätsprüfungen ab.
-2. Fasse die Änderungen und Prüfergebnisse zusammen und schlage einen passenden Branch-Namen vor.
-3. Warte auf die ausdrückliche Zustimmung des Benutzers zum Branch-Namen.
-4. Erstelle erst danach den genehmigten Branch und wechsle auf diesen.
-5. Prüfe vor dem Commit alle Änderungen, einschließlich neuer Dateien und Änderungen des Benutzers.
-6. Frage bei Änderungen des Benutzers, die nicht zur Aufgabe gehören, ob sie ebenfalls in den Commit aufgenommen werden sollen. Warte auf die Antwort.
-7. Nimm sämtliche zur Aufgabe gehörenden und zusätzlich genehmigten Änderungen gemeinsam in den Commit auf. Die Freigabe des Branch-Namens gilt gleichzeitig als Freigabe für diesen ersten Commit.
-8. Berücksichtige die vorhandenen Pre-Commit-Hooks und kontrolliere anschließend den Git-Status.
+1. Complete the implementation and quality checks.
+2. Summarize the changes and verification results, and propose an appropriate branch name.
+3. Wait for the user's explicit approval of the branch name.
+4. Only then create the approved branch and switch to it.
+5. Before committing, review all changes, including new files and user changes.
+6. If the user has changes unrelated to the task, ask whether they should also be included in the commit. Wait for the answer.
+7. Include all task-related changes and any additionally approved changes together in the commit. Approval of the branch name also constitutes approval for this first commit.
+8. Account for the existing pre-commit hooks and check the Git status afterward.
 
-Commit-Nachrichten müssen englisch und aussagekräftig sein. Das konkrete Commit-Format darf frei gewählt werden.
+Commit messages must be descriptive and in English. The specific commit format is optional.
 
-Pro Junie-Chat darf höchstens ein neuer Branch erstellt werden. Nachträgliche Änderungen und Korrekturen erfolgen auf demselben Branch. Neue eigenständige Aufgaben werden in einem neuen Junie-Chat bearbeitet.
+At most one new branch may be created per Junie chat. Subsequent changes and fixes must be made on the same branch. New independent tasks must be handled in a new Junie chat.
 
-### Nachträgliche Änderungen und PR-Reviews
+### Subsequent Changes and PR Reviews
 
-- Der Benutzer übernimmt das Pushen und die Erstellung beziehungsweise Verwaltung des Pull Requests.
-- GitHub führt PR-Prüfungen durch; zusätzlich können Reviews von GitHub Copilot erfolgen.
-- Der Benutzer stellt fehlgeschlagene Prüfungen oder Review-Beanstandungen als Screenshot oder Text bereit.
-- Prüfe diese Beanstandungen fachlich und setze sie nicht blind um. Begründe, wenn eine Beanstandung unberechtigt ist oder keine Änderung erfordert.
-- Behebe berechtigte Beanstandungen auf dem bereits bestehenden Branch und führe die relevanten Qualitätsprüfungen erneut aus.
-- Fasse die Korrekturen zusammen und warte vor jedem weiteren Commit auf die ausdrückliche Freigabe des Benutzers.
-- Prüfe auch vor weiteren Commits die Änderungen des Benutzers und frage bei aufgabenfremden Änderungen nach.
+- The user is responsible for pushing and creating or managing the pull request.
+- GitHub runs PR checks; reviews from GitHub Copilot may also take place.
+- The user provides failed checks or review comments as a screenshot or text.
+- Assess these comments on their merits and do not implement them blindly. Explain when a comment is unjustified or does not require a change.
+- Fix valid comments on the existing branch and rerun the relevant quality checks.
+- Summarize the fixes and wait for the user's explicit approval before each subsequent commit.
+- Before subsequent commits, also review the user's changes and ask about changes unrelated to the task.
 
-### Commit-Signierung
+### Commit Signing
 
-- Jeder Commit muss mit der bestehenden Git-Signierung des Benutzers signiert werden. Dies gilt auch für nachträgliche Korrekturen.
-- Umgehe oder deaktiviere die Commit-Signierung niemals. Erstelle keine unsignierten Commits und ändere die Signierungskonfiguration nicht eigenmächtig.
-- Tritt bei der Signierung ein Timeout auf, beispielsweise weil der Benutzer gerade abwesend ist, stelle ihm eine interaktive Rückfrage, damit der Chat bis zu seiner Rückkehr pausiert. Warte auf seine ausdrückliche Bestätigung, bevor du fortfährst.
-- Prüfe nach der Bestätigung zunächst den Git-Status, um festzustellen, ob der Commit bereits erstellt wurde. Falls ausschließlich die Signierung wegen des Timeouts abgebrochen wurde und kein Commit entstanden ist, darf der bereits genehmigte signierte Commit nach Bestätigung erneut versucht werden. Andere Git-Probleme repariert ausschließlich der Benutzer.
+- Every commit must be signed using the user's existing Git signing setup. This also applies to subsequent fixes.
+- Never bypass or disable commit signing. Do not create unsigned commits or change the signing configuration on your own.
+- If signing times out, for example because the user is temporarily away, ask them interactively so the chat can pause until they return. Wait for their explicit confirmation before continuing.
+- After confirmation, first check the Git status to determine whether the commit was already created. If signing alone timed out and no commit was created, the already approved signed commit may be retried after confirmation. The user alone handles other Git issues.
 
-### Strikte Git-Einschränkungen
+### Strict Git Restrictions
 
-- Pushe niemals, auch nicht nach ausdrücklicher Freigabe eines Branch-Namens oder Commits.
-- Führe niemals eigenständig `git pull`, `git fetch` oder `git merge` aus. Diese Operationen übernimmt ausschließlich der Benutzer.
-- Versuche niemals, Git-Probleme oder eigene Fehler im Git-Workflow selbstständig zu reparieren. Dies gilt insbesondere für Konflikte, fehlgeschlagene Git-Operationen und versehentliche Änderungen am Git-Zustand.
-- Führe keine eigenmächtigen Resets, Reverts, Rebases, Stashes, Commit-Amendments oder sonstigen Änderungen der Git-Historie zur Fehlerbehebung durch.
-- Halte bei Git-Problemen sofort an, beschreibe den Fehler und warte auf weitere Anweisungen. Die Reparatur übernimmt ausschließlich der Benutzer.
-- Deaktiviere oder umgehe keine Git-Hooks, um einen Commit zu erzwingen.
+- Never push, even after explicit approval of a branch name or commit.
+- Never run `git pull`, `git fetch`, or `git merge` on your own. These operations are handled exclusively by the user.
+- Never attempt to resolve Git issues or mistakes in the Git workflow on your own. This applies in particular to conflicts, failed Git operations, and accidental changes to the Git state.
+- Do not perform unauthorized resets, reverts, rebases, stashes, commit amendments, or other changes to Git history to fix issues.
+- Stop immediately if Git issues arise, describe the issue, and wait for further instructions. The user alone handles the repair.
+- Do not disable or bypass Git hooks to force a commit.
