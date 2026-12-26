@@ -3,15 +3,15 @@
   <head>
     <script>
       try {
-        const theme = localStorage.getItem('endkind-theme')
+        const theme = localStorage.getItem('endkind:theme')
         const availableThemes = document.documentElement.dataset.daisyuiThemes?.split(',') ?? []
         if (theme === 'system') {
-          localStorage.removeItem('endkind-theme')
+          localStorage.removeItem('endkind:theme')
           document.documentElement.removeAttribute('data-theme')
         } else if (theme && availableThemes.includes(theme)) {
           document.documentElement.setAttribute('data-theme', theme)
         } else if (theme) {
-          localStorage.removeItem('endkind-theme')
+          localStorage.removeItem('endkind:theme')
           document.documentElement.removeAttribute('data-theme')
         }
       } catch {

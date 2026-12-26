@@ -245,14 +245,14 @@ describe('theme selection', () => {
 
     selectTheme(theme)
     expect(document.documentElement.dataset.theme).toBe(theme)
-    expect(window.localStorage.getItem('endkind-theme')).toBe(theme)
+    expect(window.localStorage.getItem('endkind:theme')).toBe(theme)
 
     selectTheme(unavailableTheme)
     expect(document.documentElement.dataset.theme).toBe(theme)
-    expect(window.localStorage.getItem('endkind-theme')).toBe(theme)
+    expect(window.localStorage.getItem('endkind:theme')).toBe(theme)
 
     selectTheme('system')
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
-    expect(window.localStorage.getItem('endkind-theme')).toBeNull()
+    expect(window.localStorage.getItem('endkind:theme')).toBeNull()
   })
 })
