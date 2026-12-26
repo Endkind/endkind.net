@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import type { ThemeName } from '@config/theme'
 
-export const themeStorageKey = 'endkind-theme'
+export const themeStorageKey = 'endkind:theme'
 export const availableThemes = __DAISYUI_THEME_CONFIG__.themes as readonly ThemeName[]
 export type ThemeSelection = ThemeName | 'system'
 

@@ -187,7 +187,7 @@ describe('navigation', () => {
       .find((item) => item.text().includes('Dark'))
     expect(darkTheme).toBeDefined()
     await darkTheme!.trigger('click')
-    expect(window.localStorage.getItem('endkind-theme')).toBe('dark')
+    expect(window.localStorage.getItem('endkind:theme')).toBe('dark')
     expect(wrapper.find('[data-action-dropdown="theme"] [role="menu"]').exists()).toBe(false)
 
     const languageTrigger = wrapper.find('[data-action-dropdown="language"] > button')

@@ -23,6 +23,10 @@
 - For translatable user interface text, use the existing language management via `@lang`. The contents of language files must be in their respective languages.
 - Avoid unnecessary comments, `any`, `@ts-ignore`, and unnecessary type assertions.
 
+## Local Storage
+
+- All application-owned `localStorage` keys must use the `endkind:` prefix and colons as separators, e.g. `endkind:theme`, `endkind:search:settings`, and `endkind:search:visits`. Do not use hyphens as key separators.
+
 ## Routing
 
 - Router files are located under `/src/router` and end in `.router.ts`.
