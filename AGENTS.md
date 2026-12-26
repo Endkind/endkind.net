@@ -20,7 +20,7 @@
 ## Routing
 
 - Router-Dateien befinden sich unter `/src/router` und enden auf `.router.ts`.
-- Eine `index.router.ts` definiert über ihren `path` automatisch einen Präfix für alle anderen Router-Dateien im selben Verzeichnis und dessen Unterverzeichnissen.
+- Eine `index.router.ts` gruppiert über ihren `path` die anderen Router-Dateien im selben Verzeichnis; Unterverzeichnisse werden nur über eine eigene `index.router.ts` als verschachtelte Route eingebunden.
 - Berücksichtige diese projektspezifische Routing-Logik bei jeder Änderung am Routing.
 
 ## Komponentenstruktur
@@ -41,7 +41,7 @@ Vermeide flache Strukturen wie `Navbar.vue`, `NavbarDivider.vue` und `NavbarDrop
 
 ## Design und Themes
 
-- Die Theme-Verwaltung erfolgt ausschließlich über daisyUI. Implementiere keine eigene oder parallele Theme-Verwaltung.
+- Die Theme-Definitionen und -Styles werden ausschließlich über daisyUI verwaltet. Verwende für Auswahl und Persistenz die bestehende Theme-Verwaltung der Anwendung und implementiere keine parallele Theme-Definition oder Styling-Logik.
 - Verwende für themeabhängige Farben die vorgesehenen semantischen daisyUI-Farben, statt diese manuell festzulegen.
 - Bevorzuge daisyUI-Komponenten und Designbeispiele aus der offiziellen daisyUI-Dokumentation. Dies schließt Beispiele ein, die nicht ausschließlich daisyUI-spezifischen Code verwenden.
 
