@@ -1,18 +1,33 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import LicenseIcon from '@components/LicenseIcon.vue'
 import Navbar from '@components/Navbar.vue'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { loadLicenses } from '@/services/licenses'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 import type { License } from '@/types/license'
 
 defineOptions({ name: 'LicenseIndexPage' })
 
+const route = useRoute()
+const router = useRouter()
 const { t } = useI18n()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
 const licenses = ref<License[]>([])
 const isLoading = ref(true)
 const hasLoadError = ref(false)
+
+function licenseTarget(slug: string) {
+  return localizedRouteTarget(
+    router,
+    { name: 'License details', params: { slug } },
+    currentLanguage.value,
+  )
+}
 
 onMounted(async () => {
   try {
@@ -48,7 +63,7 @@ onMounted(async () => {
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="license in licenses" :key="license.slug" class="min-w-0">
           <RouterLink
-            :to="{ name: 'License details', params: { slug: license.slug } }"
+            :to="licenseTarget(license.slug)"
             class="card h-full border border-base-300 bg-base-100 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <div class="card-body gap-4">

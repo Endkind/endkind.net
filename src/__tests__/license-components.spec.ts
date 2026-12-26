@@ -111,10 +111,27 @@ describe('license components', () => {
         },
       },
     })
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        {
+          path: '/:language(de-de|en-us)?/licenses',
+          name: 'Licenses',
+          component: { template: '' },
+        },
+        {
+          path: '/:language(de-de|en-us)?/licenses/:slug',
+          name: 'License details',
+          component: { template: '' },
+        },
+      ],
+    })
+    await router.push('/licenses')
+    await router.isReady()
     const wrapper = mount(LicenseIndexPage, {
       global: {
-        plugins: [i18n],
-        stubs: { Navbar: true, RouterLink: { template: '<a><slot /></a>' } },
+        plugins: [router, i18n],
+        stubs: { Navbar: true },
       },
     })
     await flushPromises()
@@ -127,6 +144,57 @@ describe('license components', () => {
     expect(licenseBadge?.text()).toBe(longLicenseLabel)
     expect(licenseBadge?.classes()).toEqual(
       expect.arrayContaining(['h-auto', 'max-w-full', 'whitespace-normal', 'font-mono']),
+    )
+  })
+
+  it('renders license detail links with the current language prefix', async () => {
+    vi.spyOn(licenseService, 'loadLicenses').mockResolvedValue([
+      {
+        slug: 'papermc',
+        name: 'PaperMC',
+        description: 'PaperMC project assets.',
+        license: 'MIT',
+      },
+    ])
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        {
+          path: '/:language(de-de|en-us)?/licenses',
+          name: 'Licenses',
+          component: LicenseIndexPage,
+        },
+        {
+          path: '/:language(de-de|en-us)?/licenses/:slug',
+          name: 'License details',
+          component: { template: '' },
+        },
+      ],
+    })
+    await router.push('/de-de/licenses')
+    await router.isReady()
+    const i18n = createI18n({
+      legacy: false,
+      locale: 'en-US',
+      messages: {
+        'en-US': {
+          licenses: {
+            title: 'Licenses',
+            description: 'Project licenses',
+            loading: 'Loading',
+            loadError: 'Could not load licenses',
+            resultsCount: '{count} licenses',
+          },
+        },
+      },
+    })
+    const wrapper = mount(LicenseIndexPage, {
+      global: { plugins: [router, i18n], stubs: { Navbar: true } },
+    })
+    await flushPromises()
+
+    expect(wrapper.get('a[href="/de-de/licenses/papermc"]').attributes('href')).toBe(
+      '/de-de/licenses/papermc',
     )
   })
 
