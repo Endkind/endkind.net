@@ -7,8 +7,8 @@ export default {
   repository: 'https://github.com/saadeghi/daisyui',
   license: 'MIT',
   icon: {
-    externalImage: {
-      src: 'https://img.daisyui.com/images/daisyui/mark-rotating.svg',
+    localImage: {
+      src: '/img/licenses/daisyui.svg',
       alt: 'daisyUI',
     },
   },

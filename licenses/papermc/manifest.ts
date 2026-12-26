@@ -8,8 +8,8 @@ export default {
   repository: 'https://github.com/PaperMC/website',
   license: 'MIT',
   icon: {
-    externalImage: {
-      src: 'https://assets.papermc.io/brand/papermc_logo.min.svg',
+    localImage: {
+      src: '/img/licenses/papermc.svg',
       alt: 'PaperMC',
     },
   },

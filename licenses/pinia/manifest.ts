@@ -7,8 +7,8 @@ export default {
   repository: 'https://github.com/vuejs/pinia',
   license: 'MIT',
   icon: {
-    externalImage: {
-      src: 'https://pinia.vuejs.org/logo.svg',
+    localImage: {
+      src: '/img/licenses/pinia.svg',
       alt: 'Pinia',
     },
   },

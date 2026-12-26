@@ -268,7 +268,7 @@ describe('router', () => {
     await router.push('/docker/papermc')
 
     expect(document.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute('href')).toBe(
-      '/favicon/docker/papermc.svg',
+      '/img/docker/papermc.svg',
     )
   })
 })

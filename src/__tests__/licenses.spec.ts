@@ -64,8 +64,8 @@ describe('licenses', () => {
     const details = await loadLicenseDetails('jetbrains_mono')
 
     expect(details?.icon).toEqual({
-      externalImage: {
-        src: 'https://github.com/JetBrains.png',
+      localImage: {
+        src: '/img/licenses/jetbrains.png',
         alt: 'JetBrains',
       },
     })
