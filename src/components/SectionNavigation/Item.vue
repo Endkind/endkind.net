@@ -2,6 +2,7 @@
 import { computed, useId } from 'vue'
 import { ChevronDownIcon } from '@heroicons/vue/24/outline'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import Icon from '@components/Navbar/Icon.vue'
 import type { SectionNavigationEntry } from './types'
 import { normalizeSectionId } from './types'
@@ -16,6 +17,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ toggle: [id: string]; navigate: [] }>()
 const { t } = useI18n()
+const router = useRouter()
 const childrenId = useId()
 const targetId = computed(() => normalizeSectionId(props.entry.id))
 const title = computed(() => t(props.entry.titleKey))
@@ -51,9 +53,7 @@ function navigateToSection(event: MouseEvent, id: string) {
 
   event.preventDefault()
   emit('navigate')
-  const url = new URL(window.location.href)
-  url.hash = id
-  window.history.pushState(window.history.state, '', url)
+  void router.replace({ hash: `#${id}` })
   target.scrollIntoView?.({
     behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     block: 'start',

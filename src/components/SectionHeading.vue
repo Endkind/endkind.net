@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 const props = withDefaults(
   defineProps<{
@@ -12,13 +13,14 @@ const props = withDefaults(
 )
 
 const { t } = useI18n()
+const router = useRouter()
 const copyStatus = ref<'copied' | 'failed'>()
 
 async function copySectionLink() {
   const url = new URL(window.location.href)
   url.hash = props.id
+  await router.replace({ hash: url.hash })
   const section = document.getElementById(props.id)
-  window.history.pushState(window.history.state, '', url)
   section?.scrollIntoView?.({
     behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     block: 'start',

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent, nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { createRouter, createWebHistory } from 'vue-router'
 import SectionNavigation from '@components/SectionNavigation.vue'
 import type { SectionNavigationGroup } from '@components/SectionNavigation/types'
 
@@ -29,6 +30,7 @@ const i18n = createI18n({
 })
 
 const TestIcon = defineComponent({ template: '<svg />' })
+const TestPage = defineComponent({})
 const groups: readonly SectionNavigationGroup[] = [
   {
     titleKey: 'sections.groupOne',
@@ -60,6 +62,16 @@ const groups: readonly SectionNavigationGroup[] = [
 
 const targets: HTMLElement[] = []
 
+async function createTestRouter() {
+  const router = createRouter({
+    history: createWebHistory(),
+    routes: [{ path: '/:pathMatch(.*)*', component: TestPage }],
+  })
+  await router.push('/')
+  await router.isReady()
+  return router
+}
+
 function addTarget(id: string, initialTop: number) {
   const target = document.createElement('section')
   target.id = id
@@ -76,10 +88,12 @@ function addTarget(id: string, initialTop: number) {
 afterEach(() => {
   targets.splice(0).forEach((target) => target.remove())
   vi.restoreAllMocks()
+  window.history.replaceState({}, '', '/')
 })
 
 describe('section navigation', () => {
   it('supports hash and id targets, optional icons, and manually expanded child links', async () => {
+    const router = await createTestRouter()
     const root = addTarget('root', 0)
     const child = addTarget('child', 500)
     const grandchild = addTarget('grandchild', 750)
@@ -88,7 +102,7 @@ describe('section navigation', () => {
 
     const wrapper = mount(SectionNavigation, {
       props: { groups, label: 'Contents' },
-      global: { plugins: [i18n] },
+      global: { plugins: [i18n, router] },
       attachTo: document.body,
     })
     await nextTick()
@@ -111,8 +125,10 @@ describe('section navigation', () => {
 
     root.scrollIntoView = vi.fn<(options?: ScrollIntoViewOptions) => void>()
     await wrapper.get('a[href="#root"]').trigger('click')
+    await flushPromises()
     expect(root.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
     expect(window.location.hash).toBe('#root')
+    expect(router.currentRoute.value.hash).toBe('#root')
     expect(wrapper.get('a[href="#child"]').isVisible()).toBe(false)
 
     await rootToggle.trigger('click')
@@ -141,6 +157,7 @@ describe('section navigation', () => {
   })
 
   it('does not open ancestors during a table-of-contents jump but still opens them on scroll', async () => {
+    const router = await createTestRouter()
     const root = addTarget('root', 0)
     const child = addTarget('child', 500)
     const grandchild = addTarget('grandchild', 750)
@@ -149,7 +166,7 @@ describe('section navigation', () => {
 
     const wrapper = mount(SectionNavigation, {
       props: { groups, label: 'Contents' },
-      global: { plugins: [i18n] },
+      global: { plugins: [i18n, router] },
       attachTo: document.body,
     })
     await nextTick()
@@ -168,6 +185,8 @@ describe('section navigation', () => {
     vi.useFakeTimers()
     try {
       await wrapper.get('a[href="#great-grandchild"]').trigger('click')
+      await flushPromises()
+      expect(router.currentRoute.value.hash).toBe('#great-grandchild')
       root.setTop(-500)
       child.setTop(-250)
       grandchild.setTop(0)
@@ -208,6 +227,7 @@ describe('section navigation', () => {
   })
 
   it('automatically opens active ancestors and closes them after scrolling away', async () => {
+    const router = await createTestRouter()
     const root = addTarget('root', -100)
     const child = addTarget('child', 500)
     const grandchild = addTarget('grandchild', 1000)
@@ -216,7 +236,7 @@ describe('section navigation', () => {
 
     const wrapper = mount(SectionNavigation, {
       props: { groups, label: 'Contents' },
-      global: { plugins: [i18n] },
+      global: { plugins: [i18n, router] },
       attachTo: document.body,
     })
     await nextTick()
