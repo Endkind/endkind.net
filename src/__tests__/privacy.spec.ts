@@ -147,25 +147,30 @@ describe('privacy page', () => {
       ])
       expect(
         wrapper
-          .get('[data-privacy-layout] aside')
+          .get('[data-toc-layout] aside')
           .element.compareDocumentPosition(wrapper.get('.privacy-content').element) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy()
-      expect(wrapper.get('[data-privacy-layout]').classes()).toContain(
+      expect(wrapper.get('[data-toc-layout]').classes()).toContain(
         'lg:grid-cols-[16rem_minmax(0,1fr)]',
       )
-      expect(wrapper.get('[data-privacy-layout]').classes()).toContain('lg:gap-x-4')
-      expect(wrapper.get('[data-privacy-document]').classes()).toContain('max-w-5xl')
-      expect(wrapper.get('[data-privacy-document]').classes()).toContain(documentOffsetClass)
-      expect(wrapper.get('.privacy-toc').classes()).toContain(
-        'lg:h-[calc(100dvh-var(--privacy-toc-offset))]',
+      expect(wrapper.get('[data-toc-layout]').classes()).toContain('lg:gap-x-4')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('max-w-5xl')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain(documentOffsetClass)
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('pt-8')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('lg:pt-12')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('pb-4')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('sm:pb-6')
+      expect(wrapper.get('[data-toc-document]').classes()).toContain('lg:pb-8')
+      expect(wrapper.get('.table-of-contents').classes()).toContain(
+        'lg:h-[calc(100dvh-var(--table-of-contents-offset))]',
       )
-      expect(wrapper.get('.privacy-toc').classes()).toContain('lg:sticky')
-      expect(wrapper.get('.privacy-toc').classes()).toContain('rounded-box')
-      expect(wrapper.get('.privacy-toc').classes()).toContain('lg:rounded-l-none')
-      expect(wrapper.get('.privacy-toc').classes()).toContain('mt-4')
-      expect(wrapper.get('.privacy-toc').classes()).toContain('lg:mt-0')
-      const toc = wrapper.get('.privacy-toc').element
+      expect(wrapper.get('.table-of-contents').classes()).toContain('lg:sticky')
+      expect(wrapper.get('.table-of-contents').classes()).toContain('rounded-box')
+      expect(wrapper.get('.table-of-contents').classes()).toContain('lg:rounded-none')
+      expect(wrapper.get('.table-of-contents').classes()).toContain('mt-4')
+      expect(wrapper.get('.table-of-contents').classes()).toContain('lg:mt-0')
+      const toc = wrapper.get('.table-of-contents').element
       const navbar = wrapper.get('.privacy-page .navbar').element
       let navbarBottom = 64
       Object.defineProperty(navbar, 'getBoundingClientRect', {
@@ -174,31 +179,36 @@ describe('privacy page', () => {
       })
       window.dispatchEvent(new Event('scroll'))
       await nextTick()
-      expect(toc.getAttribute('style')).toContain('--privacy-toc-offset: 64px')
+      expect(toc.getAttribute('style')).toContain('--table-of-contents-offset: 64px')
       navbarBottom = 0
       window.dispatchEvent(new Event('scroll'))
       await nextTick()
-      expect(toc.getAttribute('style')).toContain('--privacy-toc-offset: 0px')
-      expect(wrapper.find('.privacy-toc h2').exists()).toBe(false)
-      expect(wrapper.get('.privacy-toc').text()).not.toContain(
+      expect(toc.getAttribute('style')).toContain('--table-of-contents-offset: 0px')
+      expect(wrapper.find('.table-of-contents h2').exists()).toBe(false)
+      expect(wrapper.get('.table-of-contents').text()).not.toContain(
         i18n.global.t('privacy.tableOfContents'),
       )
-      for (const heading of wrapper.findAll('.privacy-toc [data-section-navigation-group] h3')) {
+      for (const heading of wrapper.findAll(
+        '.table-of-contents [data-section-navigation-group] h3',
+      )) {
         expect(heading.classes()).toContain('card-title')
         expect(heading.classes()).toContain('text-base')
       }
       expect(wrapper.get('header').classes()).toContain('w-full')
+      expect(wrapper.get('header').classes()).not.toContain('py-8')
+      expect(wrapper.get('header').classes()).not.toContain('lg:py-12')
+      expect(wrapper.get('.privacy-page-content').classes()).toContain('space-y-10')
       expect(wrapper.get('.privacy-content').classes()).toContain('w-full')
       expect(wrapper.get('.privacy-content').classes()).not.toContain('max-w-prose')
-      expect(wrapper.findAll('.privacy-toc [data-section-icon]')).toHaveLength(8)
-      for (const link of wrapper.findAll('.privacy-toc > .card-body > nav a')) {
+      expect(wrapper.findAll('.table-of-contents [data-section-icon]')).toHaveLength(8)
+      for (const link of wrapper.findAll('.table-of-contents > .card-body > nav a')) {
         expect(sectionIds.has(link.attributes('href')?.slice(1) ?? '')).toBe(true)
       }
 
       await wrapper
         .get('[data-section-navigation-entry="local-storage"] [data-section-navigation-toggle]')
         .trigger('click')
-      for (const link of wrapper.findAll('.privacy-toc a')) {
+      for (const link of wrapper.findAll('.table-of-contents a')) {
         expect(sectionIds.has(link.attributes('href')?.slice(1) ?? '')).toBe(true)
       }
       wrapper.unmount()

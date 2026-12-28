@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AdditionalLicenseDocuments from '@components/AdditionalLicenseDocuments.vue'
 import LicenseIcon from '@components/LicenseIcon.vue'
-import Navbar from '@components/Navbar.vue'
+import Layout from '@components/Layout/Centered.vue'
 import RepositoryIcon from '@components/RepositoryIcon.vue'
 import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { loadLicenseDetails } from '@/services/licenses'
@@ -76,8 +76,7 @@ async function copyLicenseText() {
 </script>
 
 <template>
-  <Navbar />
-  <main class="mx-auto w-full max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+  <Layout>
     <RouterLink :to="overviewTarget" class="btn btn-ghost w-fit">
       <ArrowLeftIcon class="size-5" aria-hidden="true" />
       {{ t('licenses.backToOverview') }}
@@ -145,5 +144,5 @@ async function copyLicenseText() {
 
       <AdditionalLicenseDocuments :documents="license.additionalDocuments" />
     </template>
-  </main>
+  </Layout>
 </template>

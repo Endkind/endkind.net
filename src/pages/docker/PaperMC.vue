@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import Navbar from '@components/Navbar.vue'
+import Layout from '@components/Layout/Padded.vue'
 </script>
 
 <template>
-  <Navbar />
-  <h1>PaperMC</h1>
+  <Layout>
+    <h1>PaperMC</h1>
+  </Layout>
 </template>
 
 <style scoped></style>
