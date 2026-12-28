@@ -1,13 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import SocialIcon from '@components/Footer/SocialIcon.vue'
 import { footerSections, footerSocialLinks } from '@config/footer'
+import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { defaultSiteName } from '@config/site'
+import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
 
 defineOptions({ name: 'SiteFooter' })
 
 const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const currentLanguage = computed(
+  () => getLanguageFromPath(route.path) ?? getLanguageBySlug(fallbackLanguage)!,
+)
 const currentYear = new Date().getFullYear()
 const copyrightStartYear = 2022
 const copyrightYears =
@@ -25,7 +33,11 @@ const copyrightYears =
       >
         <h2 class="footer-title">{{ t(section.titleKey) }}</h2>
         <template v-for="link in section.links" :key="link.labelKey">
-          <RouterLink v-if="'to' in link" :to="link.to" class="link link-hover">
+          <RouterLink
+            v-if="'to' in link"
+            :to="localizedRouteTarget(router, link.to, currentLanguage)"
+            class="link link-hover"
+          >
             {{ t(link.labelKey) }}
           </RouterLink>
           <a

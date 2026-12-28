@@ -1,10 +1,39 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { getLanguageBySlug, availableLanguages } from '@config/language'
 import Footer from '@components/Footer.vue'
 import { i18n, loadLanguagePair, setActiveLanguage } from '@/i18n'
 
 const english = getLanguageBySlug('en-us')!
+const Page = { template: '<div />' }
+
+function createFooterRouter() {
+  return createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', name: 'index', component: Page, alias: ['/de-de/', '/en-us/'] },
+      {
+        path: '/docker',
+        name: 'Docker',
+        component: Page,
+        alias: ['/de-de/docker', '/en-us/docker'],
+      },
+      {
+        path: '/licenses',
+        name: 'Licenses',
+        component: Page,
+        alias: ['/de-de/licenses', '/en-us/licenses'],
+      },
+      {
+        path: '/privacy',
+        name: 'Privacy',
+        component: Page,
+        alias: ['/de-de/privacy', '/en-us/privacy'],
+      },
+    ],
+  })
+}
 
 afterEach(() => {
   setActiveLanguage(english)
@@ -15,16 +44,12 @@ describe('footer', () => {
     for (const language of availableLanguages) {
       await loadLanguagePair(language)
       setActiveLanguage(language)
+      const router = createFooterRouter()
+      await router.push(`/${language.slug}/`)
 
       const wrapper = mount(Footer, {
         global: {
-          plugins: [i18n],
-          stubs: {
-            RouterLink: {
-              props: ['to'],
-              template: '<a class="router-link-stub"><slot /></a>',
-            },
-          },
+          plugins: [i18n, router],
         },
       })
 
@@ -45,7 +70,14 @@ describe('footer', () => {
       expect(wrapper.findAll('.footer-title').map((title) => title.text())).toEqual(
         language.slug === 'de-de' ? ['Entdecken', 'Rechtliches'] : ['Explore', 'Legal'],
       )
-      expect(wrapper.findAll('.router-link-stub')).toHaveLength(4)
+      const internalLinks = wrapper.findAll('.footer nav a')
+      expect(internalLinks).toHaveLength(4)
+      expect(internalLinks.map((link) => link.attributes('href'))).toEqual([
+        `/${language.slug}/`,
+        `/${language.slug}/docker`,
+        `/${language.slug}/licenses`,
+        `/${language.slug}/privacy`,
+      ])
       const legalSectionLabel = language.slug === 'de-de' ? 'Rechtliches' : 'Legal'
       const exploreSectionLabel = language.slug === 'de-de' ? 'Entdecken' : 'Explore'
       expect(wrapper.get(`nav[aria-label="${legalSectionLabel}"]`).text()).toContain(
@@ -71,6 +103,10 @@ describe('footer', () => {
       expect(wrapper.text()).toContain(language.slug === 'de-de' ? 'Startseite' : 'Home')
 
       wrapper.unmount()
+      router.removeRoute('index')
+      router.removeRoute('Docker')
+      router.removeRoute('Licenses')
+      router.removeRoute('Privacy')
     }
   })
 })
