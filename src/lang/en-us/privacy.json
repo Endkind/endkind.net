@@ -1,0 +1,76 @@
+{
+  "title": "Privacy Policy",
+  "intro": "This notice explains what personal data is processed when you visit this website or contact its operator.",
+  "lastUpdated": "Last updated: {date}",
+  "publicationNotice": "This website is still in development. The consent system for controlling page-search personalization has not yet been implemented.",
+  "tableOfContents": "Contents",
+  "navigation": {
+    "overview": "Overview",
+    "dataProcessing": "Data processing",
+    "additional": "Further information"
+  },
+  "values": {
+    "notSpecified": "not specified",
+    "operator": "the operator",
+    "countries": {
+      "DE": "Germany"
+    }
+  },
+  "sections": {
+    "responsible": {
+      "title": "Controller",
+      "body": "The controller responsible for processing your personal data is:"
+    },
+    "hosting": {
+      "title": "Providing the website",
+      "description": "The website is operated by an external hosting provider in Germany.",
+      "accessDataIntro": "When you visit this website, the following access data is logged:",
+      "accessData": {
+        "ipAndPort": "IP address and source port",
+        "dateAndTime": "Date and time",
+        "resources": "Requested resources",
+        "browser": "Browser information",
+        "referrer": "Referrer, if available",
+        "requestDetails": "Technical request details"
+      },
+      "legalBasis": "Processing is carried out under Article 6(1)(f) GDPR. The legitimate interest is the secure and reliable operation of the website and the detection and correction of errors.",
+      "retention": "Server log files are deleted whenever a new version is deployed and automatically on the first day of each month at 00:00 German local time."
+    },
+    "localStorage": {
+      "title": "Local storage",
+      "intro": "The following data is stored exclusively in your browser and is not transmitted to the operator or third parties. It has no automatic expiry and can be deleted through your browser settings.",
+      "legalBasis": "The settings described in sections 3.1 and 3.2 are stored under section 25(2) no. 2 TDDDG insofar as strictly necessary for the function expressly requested.",
+      "appearance": {
+        "title": "Appearance",
+        "body": "Your selected appearance is saved for future visits."
+      },
+      "searchSettings": {
+        "title": "Search settings",
+        "body": "Your individual search settings are saved for future visits."
+      },
+      "personalization": {
+        "title": "Page-search personalization",
+        "body": "Page names and their visit counts are stored to suggest your five most frequently visited available pages when you have not entered a search term.",
+        "consent": "Control of this function through consent under section 25(1) TDDDG is planned."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "dataAndPurpose": "When you contact us by email, your sender address, message, and any attachments are processed.",
+      "legalBasis": "The legal basis is Article 6(1)(f) GDPR. The legitimate interest is handling your enquiry. For relevant contractual or pre-contractual enquiries, processing is carried out under Article 6(1)(b) GDPR.",
+      "emailProvider": "{provider} is used as the processor for the email service.",
+      "internationalTransfers": "Data may be processed outside the European Economic Area on the basis of adequacy decisions, in particular the EU-U.S. Data Privacy Framework, or EU Standard Contractual Clauses.",
+      "privacyInformation": "Google Cloud privacy information",
+      "transferInformation": "Information about international data transfers",
+      "deletion": "The data is deleted when it is no longer needed and there are no legal grounds for further storage. Complete deletion from Google's systems may take up to 180 days after the final deletion instruction, unless statutory retention obligations prevent this."
+    },
+    "rights": {
+      "title": "Rights of data subjects",
+      "summary": "You have the right to access, rectify, erase, restrict processing, and obtain your data, as provided by law.",
+      "objectionTitle": "Right to object",
+      "objection": "Under Article 21 GDPR, you may object at any time, on grounds relating to your particular situation, to processing based on Article 6(1)(f) GDPR. Processing will then stop unless compelling legitimate grounds override your interests, or the processing serves the establishment, exercise, or defence of legal claims.",
+      "withdrawal": "You may withdraw consent at any time with effect for the future. This does not affect the lawfulness of processing based on consent before its withdrawal.",
+      "contact": "You may send privacy requests to the email address specified in section 1. You also have the right to lodge a complaint with a data protection supervisory authority."
+    }
+  }
+}

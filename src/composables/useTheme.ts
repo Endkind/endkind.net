@@ -1,7 +1,8 @@
 import { computed, ref } from 'vue'
+import { privacyStorageKeys } from '@config/privacy'
 import type { ThemeName } from '@config/theme'
 
-export const themeStorageKey = 'endkind:theme'
+export const themeStorageKey = privacyStorageKeys.theme
 export const availableThemes = __DAISYUI_THEME_CONFIG__.themes as readonly ThemeName[]
 export type ThemeSelection = ThemeName | 'system'
 

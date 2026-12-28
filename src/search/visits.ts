@@ -1,4 +1,6 @@
-const storageKey = 'endkind:search:visits'
+import { privacyStorageKeys } from '@config/privacy'
+
+const storageKey = privacyStorageKeys.searchVisits
 export type VisitCounts = Record<string, number>
 type StorageAccess = Pick<Storage, 'getItem' | 'setItem'>
 

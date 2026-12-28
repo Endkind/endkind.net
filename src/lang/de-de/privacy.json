@@ -1,0 +1,76 @@
+{
+  "title": "Datenschutzerklärung",
+  "intro": "Hier erfahren Sie, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden.",
+  "lastUpdated": "Zuletzt aktualisiert: {date}",
+  "publicationNotice": "Diese Website befindet sich noch in Entwicklung. Das Consent-System zur Steuerung der Personalisierung der Seitensuche ist noch nicht implementiert.",
+  "tableOfContents": "Inhaltsverzeichnis",
+  "navigation": {
+    "overview": "Überblick",
+    "dataProcessing": "Datenverarbeitung",
+    "additional": "Weitere Informationen"
+  },
+  "values": {
+    "notSpecified": "nicht angegeben",
+    "operator": "Betreiber",
+    "countries": {
+      "DE": "Deutschland"
+    }
+  },
+  "sections": {
+    "responsible": {
+      "title": "Verantwortlicher",
+      "body": "Verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten ist:"
+    },
+    "hosting": {
+      "title": "Bereitstellung der Website",
+      "description": "Die Website wird bei einem externen Hostinganbieter in Deutschland betrieben.",
+      "accessDataIntro": "Beim Aufruf dieser Website werden folgende Zugriffsdaten protokolliert:",
+      "accessData": {
+        "ipAndPort": "IP-Adresse und Quellport",
+        "dateAndTime": "Datum und Uhrzeit",
+        "resources": "Angeforderte Ressourcen",
+        "browser": "Browserinformationen",
+        "referrer": "Referrer, sofern vorhanden",
+        "requestDetails": "Technische Angaben zur Anfrage"
+      },
+      "legalBasis": "Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht im sicheren und zuverlässigen Betrieb der Website sowie in der Erkennung und Behebung von Fehlern.",
+      "retention": "Die Server-Logfiles werden bei jeder Bereitstellung einer neuen Version sowie automatisch am ersten Tag jedes Monats um 00:00 Uhr deutscher Ortszeit gelöscht."
+    },
+    "localStorage": {
+      "title": "Lokale Datenspeicherung",
+      "intro": "Die folgenden Daten werden ausschließlich in Ihrem Browser gespeichert und nicht an den Betreiber oder Dritte übermittelt. Sie besitzen keine automatische Ablaufzeit und können über die Browsereinstellungen gelöscht werden.",
+      "legalBasis": "Die Speicherung der unter 3.1 und 3.2 beschriebenen Einstellungen erfolgt gemäß § 25 Abs. 2 Nr. 2 TDDDG, soweit sie für die ausdrücklich gewünschte Funktion unbedingt erforderlich ist.",
+      "appearance": {
+        "title": "Erscheinungsbild",
+        "body": "Das ausgewählte Erscheinungsbild wird für zukünftige Besuche gespeichert."
+      },
+      "searchSettings": {
+        "title": "Sucheinstellungen",
+        "body": "Ihre individuellen Sucheinstellungen werden für zukünftige Besuche gespeichert."
+      },
+      "personalization": {
+        "title": "Personalisierung der Seitensuche",
+        "body": "Seitennamen und deren Aufrufzahlen werden gespeichert, um Ihnen ohne Eingabe eines Suchbegriffs die fünf persönlich am häufigsten besuchten verfügbaren Seiten vorzuschlagen.",
+        "consent": "Die Steuerung dieser Funktion über eine Einwilligung gemäß § 25 Abs. 1 TDDDG ist geplant."
+      }
+    },
+    "contact": {
+      "title": "Kontaktaufnahme",
+      "dataAndPurpose": "Bei einer Kontaktaufnahme per E-Mail werden Ihre Absenderadresse, der Nachrichteninhalt und gegebenenfalls Anlagen verarbeitet.",
+      "legalBasis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht in der Bearbeitung Ihrer Anfrage. Bei entsprechenden vertragsbezogenen oder vorvertraglichen Anfragen erfolgt die Verarbeitung gemäß Art. 6 Abs. 1 lit. b DSGVO.",
+      "emailProvider": "Für den E-Mail-Dienst wird {provider} als Auftragsverarbeiter eingesetzt.",
+      "internationalTransfers": "Daten können außerhalb des Europäischen Wirtschaftsraums auf Grundlage von Angemessenheitsbeschlüssen, insbesondere des EU-US Data Privacy Framework, oder EU-Standardvertragsklauseln verarbeitet werden.",
+      "privacyInformation": "Datenschutzinformationen von Google Cloud",
+      "transferInformation": "Informationen zu internationalen Datenübermittlungen",
+      "deletion": "Die Daten werden gelöscht, sobald sie nicht mehr benötigt werden und keine gesetzlichen Gründe für eine weitere Speicherung bestehen. Die vollständige Löschung aus den Systemen von Google kann nach der endgültigen Löschanweisung bis zu 180 Tage dauern, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+    },
+    "rights": {
+      "title": "Rechte der betroffenen Personen",
+      "summary": "Sie haben im gesetzlichen Umfang das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit.",
+      "objectionTitle": "Widerspruchsrecht",
+      "objection": "Sie können gemäß Art. 21 DSGVO aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO Widerspruch einlegen. Die Verarbeitung wird daraufhin eingestellt, sofern keine zwingenden schutzwürdigen Gründe überwiegen oder die Verarbeitung der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen dient.",
+      "withdrawal": "Sie können eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf auf Grundlage der Einwilligung erfolgten Verarbeitung bleibt unberührt.",
+      "contact": "Datenschutzanfragen können Sie an die unter Abschnitt 1 genannte E-Mail-Adresse richten. Außerdem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren."
+    }
+  }
+}
