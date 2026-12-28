@@ -89,7 +89,6 @@ describe('privacy page', () => {
           ? 'Die Website wird bei einem externen Hostinganbieter in Deutschland betrieben.'
           : 'The website is operated by an external hosting provider in Germany.',
       )
-      expect(wrapper.get('#hosting').text()).not.toContain(privacyConfig.hosting.provider)
       expect(wrapper.get('#responsible address').findAll('[aria-hidden="true"]')).toHaveLength(3)
       expect(wrapper.text()).not.toContain('Cloudflare')
       expect(wrapper.findAll('article section button')).toHaveLength(5)
@@ -206,7 +205,7 @@ describe('privacy page', () => {
     }
   })
 
-  it('uses the shared operator details and configured hosting provider', () => {
+  it('uses the shared operator and contact details', () => {
     expect(siteOperator).toEqual({
       name: 'Alexander Vetugov',
       street: 'Schwalbenstr. 19',
@@ -216,11 +215,6 @@ describe('privacy page', () => {
       email: 'support@endkind.net',
     })
     expect(privacyConfig.responsibleParty).toBe(siteOperator)
-    expect(privacyConfig.hosting).toMatchObject({
-      mode: 'external',
-      provider: 'IONOS SE',
-      serverLocation: 'DE',
-    })
     expect(privacyConfig.contact.email).toBe(siteOperator.email)
     expect(privacyConfig.contact.emailProvider).toBe('Google Workspace')
   })

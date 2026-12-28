@@ -1,16 +1,8 @@
 import { siteOperator } from '@config/site'
 
-export type HostingMode = 'external' | 'self-hosted'
-
 export interface PrivacyConfig {
   lastUpdated: string
   responsibleParty: typeof siteOperator
-  hosting: {
-    mode: HostingMode
-    provider: string | null
-    serverLocation: string | null
-    processingAgreement: boolean
-  }
   contact: {
     email: string
     emailProvider: string | null
@@ -31,12 +23,6 @@ export const privacyStorageKeys = {
 export const privacyConfig = {
   lastUpdated: '2026-12-28',
   responsibleParty: siteOperator,
-  hosting: {
-    mode: 'external',
-    provider: 'IONOS SE',
-    serverLocation: 'DE',
-    processingAgreement: true,
-  },
   contact: {
     email: siteOperator.email,
     emailProvider: 'Google Workspace',
