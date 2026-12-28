@@ -27,10 +27,9 @@ function mountLayout(component: Component, props?: Record<string, unknown>) {
 describe('page layouts', () => {
   it('keeps the table-of-contents base unpadded and provides a separate padded variant', () => {
     const padded = mountLayout(Padded)
-    const tableOfContents = mountLayout(TableOfContents, { groups: [], label: 'Contents' })
+    const tableOfContents = mountLayout(TableOfContents, { groups: [] })
     const paddedTableOfContents = mountLayout(TableOfContentsPadded, {
       groups: [],
-      label: 'Contents',
     })
 
     expect(padded.get('.layout-padding').classes()).toEqual(
@@ -52,7 +51,7 @@ describe('page layouts', () => {
 
   it('keeps all page slot elements together in the table-of-contents content column', () => {
     const tableOfContents = mount(TableOfContents, {
-      props: { groups: [], label: 'Contents' },
+      props: { groups: [] },
       slots: {
         default: () => [h('header', 'Page heading'), h('article', 'Page body')],
       },
@@ -67,6 +66,7 @@ describe('page layouts', () => {
     const grid = tableOfContents.get('[data-toc-layout]')
     const content = tableOfContents.get('[data-toc-content]')
 
+    expect(grid.classes()).toContain('print:block')
     expect(grid.element.children).toHaveLength(2)
     expect(content.element.children).toHaveLength(2)
     expect(content.classes()).toContain('min-w-0')
@@ -77,7 +77,7 @@ describe('page layouts', () => {
   })
 
   it('keeps the centered document width and padding independent from the shared padded layout', () => {
-    const centered = mountLayout(TableOfContentsCentered, { groups: [], label: 'Contents' })
+    const centered = mountLayout(TableOfContentsCentered, { groups: [] })
 
     expect(centered.get('[data-toc-document]').classes()).toContain('max-w-5xl')
     expect(centered.get('[data-toc-document]').classes()).toContain('px-4')
@@ -87,7 +87,6 @@ describe('page layouts', () => {
     expect(centered.get('[data-toc-document]').classes()).toContain('sm:pb-6')
     expect(centered.get('[data-toc-document]').classes()).toContain('lg:pb-8')
     expect(centered.get('[data-toc-document]').classes()).not.toContain('space-y-10')
-    expect(centered.get('[data-toc-layout]').classes()).toContain('print:block')
     expect(centered.find('.layout-padding').exists()).toBe(false)
     expect(centered.text()).toContain('Page content')
 

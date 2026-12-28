@@ -185,8 +185,8 @@ describe('privacy page', () => {
       await nextTick()
       expect(toc.getAttribute('style')).toContain('--table-of-contents-offset: 0px')
       expect(wrapper.find('.table-of-contents h2').exists()).toBe(false)
-      expect(wrapper.get('.table-of-contents').text()).not.toContain(
-        i18n.global.t('privacy.tableOfContents'),
+      expect(wrapper.get('.table-of-contents nav').attributes('aria-label')).toBe(
+        i18n.global.t('common.tableOfContents'),
       )
       for (const heading of wrapper.findAll(
         '.table-of-contents [data-section-navigation-group] h3',

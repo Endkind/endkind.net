@@ -14,6 +14,7 @@ const i18n = createI18n({
       common: {
         openSectionGroup: 'Open subsections of {title}',
         closeSectionGroup: 'Close subsections of {title}',
+        tableOfContents: 'Contents',
       },
       navbar: { navigationDivider: 'Navigation divider' },
       sections: {
@@ -101,7 +102,7 @@ describe('section navigation', () => {
     const other = addTarget('other', 1000)
 
     const wrapper = mount(SectionNavigation, {
-      props: { groups, label: 'Contents' },
+      props: { groups },
       global: { plugins: [i18n, router] },
       attachTo: document.body,
     })
@@ -165,7 +166,7 @@ describe('section navigation', () => {
     addTarget('other', 1000)
 
     const wrapper = mount(SectionNavigation, {
-      props: { groups, label: 'Contents' },
+      props: { groups },
       global: { plugins: [i18n, router] },
       attachTo: document.body,
     })

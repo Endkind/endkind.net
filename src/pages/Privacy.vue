@@ -87,11 +87,7 @@ const formattedDate = computed(() =>
 </script>
 
 <template>
-  <Layout
-    class="privacy-page"
-    :groups="sectionNavigationGroups"
-    :label="t('privacy.tableOfContents')"
-  >
+  <Layout class="privacy-page" :groups="sectionNavigationGroups">
     <div class="privacy-page-content space-y-10">
       <header class="w-full space-y-4">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{{ t('privacy.title') }}</h1>

@@ -4,5 +4,6 @@
   "sectionLinkCopied": "Section link copied.",
   "sectionLinkCopyFailed": "Could not copy the section link.",
   "openSectionGroup": "Open subsections of {title}",
-  "closeSectionGroup": "Close subsections of {title}"
+  "closeSectionGroup": "Close subsections of {title}",
+  "tableOfContents": "Contents"
 }

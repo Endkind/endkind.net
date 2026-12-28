@@ -7,12 +7,11 @@ defineOptions({ name: 'PaddedTableOfContentsLayout' })
 
 defineProps<{
   groups: readonly SectionNavigationGroup[]
-  label: string
 }>()
 </script>
 
 <template>
-  <DefaultLayout :groups="groups" :label="label">
+  <DefaultLayout :groups="groups">
     <Padding class="pt-8 lg:pt-12">
       <slot />
     </Padding>

@@ -14,14 +14,13 @@ The layouts do not add spacing between the page's sections; define that spacing 
 
 ## Navigation behavior
 
-On small screens, the navigation appears above the page content. From the `lg` breakpoint it becomes a sticky sidebar beside the content. The sidebar adjusts its available height to the navbar and viewport, has rounded corners on smaller screens and square corners on desktop, and is omitted when printing. The navbar is also hidden for print by the standard shell.
+On small screens, the navigation appears above the page content. From the `lg` breakpoint it becomes a sticky sidebar beside the content. The sidebar adjusts its available height to the navbar and viewport, has rounded corners on smaller screens and square corners on desktop, and is omitted when printing. The navbar is also hidden for print by the standard shell. `SectionNavigation` provides its accessible landmark name using the shared localized `common.tableOfContents` text.
 
 ## Configuration
 
-All three layouts require two props:
+All three layouts require one prop:
 
 - `groups`: a readonly array of `SectionNavigationGroup` values.
-- `label`: the accessible label for the navigation landmark, typically a localized string such as `t('guide.tableOfContents')`.
 
 `SectionNavigationGroup` and `SectionNavigationEntry` are defined in `@components/SectionNavigation/types`. Each group has a localized `titleKey` and an `entries` list. Each entry has an `id` matching the target element's DOM `id`, a localized `titleKey`, and may include an icon or nested `children`. Icons use the existing `NavigationIcon` type. Keep target IDs unique and make the configuration match the IDs on the page.
 
@@ -51,7 +50,7 @@ const groups: readonly SectionNavigationGroup[] = [
 </script>
 
 <template>
-  <Layout :groups="groups" :label="t('guide.tableOfContents')">
+  <Layout :groups="groups">
     <header>
       <h1>{{ t('guide.title') }}</h1>
     </header>

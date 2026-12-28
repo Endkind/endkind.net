@@ -8,7 +8,6 @@ defineOptions({ name: 'TableOfContentsDefaultLayout' })
 
 defineProps<{
   groups: readonly SectionNavigationGroup[]
-  label: string
 }>()
 
 const tocOffset = ref(0)
@@ -43,7 +42,7 @@ onBeforeUnmount(() => {
         :style="{ '--table-of-contents-offset': `${tocOffset}px` }"
       >
         <div class="card-body gap-3 p-4">
-          <SectionNavigation :groups="groups" :label="label" />
+          <SectionNavigation :groups="groups" />
         </div>
       </aside>
       <div class="min-w-0" data-toc-content>
