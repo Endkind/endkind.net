@@ -2,7 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { availableLanguages, getPreferredLanguage } from '@config/language'
 import { defaultSiteFavicon, defaultSiteName } from '@config/site'
 import { i18n, loadLanguagePair, setActiveLanguage } from './i18n'
-import { getLanguageFromPath, withLanguagePrefix } from './router/language'
+import { getLanguageFromPath, stripLanguagePrefixes, withLanguagePrefix } from './router/language'
 import { recordPageVisit } from './search/visits'
 
 type RouteModule = {
@@ -150,9 +150,21 @@ function getFaviconLink() {
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(to) {
+  scrollBehavior(to, from) {
     if (!to.hash) {
       return undefined
+    }
+
+    const toLanguage = getLanguageFromPath(to.path)
+    const fromLanguage = getLanguageFromPath(from.path)
+    if (
+      to.hash === from.hash &&
+      toLanguage &&
+      fromLanguage &&
+      toLanguage.slug !== fromLanguage.slug &&
+      stripLanguagePrefixes(to.path) === stripLanguagePrefixes(from.path)
+    ) {
+      return false
     }
 
     try {

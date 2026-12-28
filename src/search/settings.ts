@@ -1,7 +1,8 @@
 import { searchConfig } from '@config/search'
+import { privacyStorageKeys } from '@config/privacy'
 import type { SearchSettings } from '@/types/search'
 
-const storageKey = 'endkind:search:settings'
+const storageKey = privacyStorageKeys.searchSettings
 type StorageAccess = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
 function getStorage(): StorageAccess | null {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { defineComponent, h, ref } from 'vue'
@@ -118,6 +118,8 @@ function createTestRouter() {
     history: createMemoryHistory(),
     routes: [
       { path: '/', name: 'index', component: Page },
+      { path: '/en-us/privacy', name: 'privacy-en', component: Page },
+      { path: '/de-de/privacy', name: 'privacy-de', component: Page },
       { path: '/docker', name: 'Docker', component: Page },
       { path: '/docker/folia', name: 'Docker - Folia', component: FoliaPage },
       { path: '/docker/papermc', name: 'Docker - PaperMC', component: Page },
@@ -205,6 +207,30 @@ describe('navigation', () => {
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
     await flushPromises()
     expect(wrapper.find('[data-action-dropdown="language"] [role="menu"]').exists()).toBe(false)
+  })
+
+  it('preserves the section hash and avoids scrolling when changing languages', async () => {
+    await router.push('/en-us/privacy#local-storage')
+    await flushPromises()
+
+    const languageTrigger = wrapper.find<HTMLButtonElement>(
+      '[data-action-dropdown="language"] > button',
+    )
+    const focusSpy = vi.spyOn(HTMLElement.prototype, 'focus')
+    try {
+      await languageTrigger.trigger('click')
+      await flushPromises()
+      await wrapper
+        .find('[data-action-dropdown="language"] [aria-label="DE-DE Deutsch"]')
+        .trigger('click')
+      await flushPromises()
+
+      expect(router.currentRoute.value.path).toBe('/de-de/privacy')
+      expect(router.currentRoute.value.hash).toBe('#local-storage')
+      expect(focusSpy.mock.calls).toEqual([[{ preventScroll: true }], [{ preventScroll: true }]])
+    } finally {
+      focusSpy.mockRestore()
+    }
   })
 
   it('lets a page-provided actions slot replace the default controllers', async () => {

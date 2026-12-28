@@ -1,3 +1,8 @@
 {
-  "back": "Zurück"
+  "back": "Zurück",
+  "copySectionLink": "Abschnittslink kopieren: {title}",
+  "sectionLinkCopied": "Abschnittslink kopiert.",
+  "sectionLinkCopyFailed": "Abschnittslink konnte nicht kopiert werden.",
+  "openSectionGroup": "Unterabschnitte von {title} öffnen",
+  "closeSectionGroup": "Unterabschnitte von {title} schließen"
 }

@@ -21,7 +21,7 @@ const menuId = useId()
 function closeMenu(restoreFocus = false) {
   isOpen.value = false
   if (restoreFocus) {
-    triggerButton.value?.focus()
+    triggerButton.value?.focus({ preventScroll: true })
   }
 }
 
@@ -30,7 +30,9 @@ function toggleMenu() {
   if (isOpen.value) {
     announceDropdownOpen('language')
     void nextTick(() =>
-      rootElement.value?.querySelector<HTMLButtonElement>('[role="menuitemradio"]')?.focus(),
+      rootElement.value
+        ?.querySelector<HTMLButtonElement>('[role="menuitemradio"]')
+        ?.focus({ preventScroll: true }),
     )
   }
 }

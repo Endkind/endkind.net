@@ -107,6 +107,24 @@ describe('router', () => {
     element.remove()
   })
 
+  it('keeps the current scroll position when changing language on the same section', () => {
+    const element = document.createElement('section')
+    element.id = 'local-storage'
+    document.body.append(element)
+
+    const from = {
+      ...router.currentRoute.value,
+      path: '/en-us/privacy',
+      hash: '#local-storage',
+    }
+    const to = { ...from, path: '/de-de/privacy' }
+    const result = router.options.scrollBehavior?.(to, from, null)
+
+    expect(result).toBe(false)
+
+    element.remove()
+  })
+
   it('builds renamed and nested prefixes while keeping ungrouped paths unchanged', () => {
     const Page = { render: () => null }
     const routes = buildRoutes({
