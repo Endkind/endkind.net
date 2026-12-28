@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "explore": "Entdecken",
+    "legal": "Rechtliches"
+  },
+  "links": {
+    "home": "Startseite",
+    "docker": "Docker",
+    "licenses": "Lizenzen",
+    "privacy": "Datenschutz",
+    "github": "GitHub"
+  }
+}
