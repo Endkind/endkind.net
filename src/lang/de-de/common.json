@@ -4,5 +4,6 @@
   "sectionLinkCopied": "Abschnittslink kopiert.",
   "sectionLinkCopyFailed": "Abschnittslink konnte nicht kopiert werden.",
   "openSectionGroup": "Unterabschnitte von {title} öffnen",
-  "closeSectionGroup": "Unterabschnitte von {title} schließen"
+  "closeSectionGroup": "Unterabschnitte von {title} schließen",
+  "tableOfContents": "Inhaltsverzeichnis"
 }

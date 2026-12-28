@@ -16,6 +16,10 @@ describe('index page', () => {
     const page = wrapper.get('.index-page')
 
     expect(page.classes()).toEqual(expect.arrayContaining(['flex', 'min-h-dvh', 'flex-col']))
-    expect(page.find('[data-test="footer"]').exists()).toBe(true)
+    expect(page.findAll('[data-test="footer"]')).toHaveLength(1)
+    expect(page.findAll('[data-test="navbar"]')).toHaveLength(1)
+    expect(page.find('.layout-padding').classes()).toEqual(
+      expect.arrayContaining(['p-4', 'sm:p-6', 'lg:p-8']),
+    )
   })
 })

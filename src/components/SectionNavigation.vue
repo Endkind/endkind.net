@@ -13,7 +13,6 @@ defineOptions({ name: 'SectionNavigation' })
 
 const props = defineProps<{
   groups: readonly SectionNavigationGroup[]
-  label: string
 }>()
 
 const activeId = ref<string>()
@@ -166,7 +165,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav :aria-label="label" data-section-navigation>
+  <nav :aria-label="t('common.tableOfContents')" data-section-navigation>
     <ul class="m-0 list-none p-0">
       <template v-for="(group, index) in groups" :key="group.titleKey">
         <li :data-section-navigation-group="group.titleKey" class="min-w-0">

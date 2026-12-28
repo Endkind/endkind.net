@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import Navbar from '@components/Navbar.vue'
+import Layout from '@components/Layout/Padded.vue'
 </script>
 
 <template>
-  <Navbar />
-  Folia
+  <Layout>Folia</Layout>
 </template>
 
 <style scoped></style>

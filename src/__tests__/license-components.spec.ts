@@ -131,7 +131,7 @@ describe('license components', () => {
     const wrapper = mount(LicenseIndexPage, {
       global: {
         plugins: [router, i18n],
-        stubs: { Navbar: true },
+        stubs: { Navbar: true, Footer: true },
       },
     })
     await flushPromises()
@@ -189,7 +189,7 @@ describe('license components', () => {
       },
     })
     const wrapper = mount(LicenseIndexPage, {
-      global: { plugins: [router, i18n], stubs: { Navbar: true } },
+      global: { plugins: [router, i18n], stubs: { Navbar: true, Footer: true } },
     })
     await flushPromises()
 
@@ -244,6 +244,7 @@ describe('license components', () => {
         plugins: [router, i18n],
         stubs: {
           Navbar: true,
+          Footer: true,
           AdditionalLicenseDocuments: true,
           LicenseIcon: true,
           RepositoryIcon: true,

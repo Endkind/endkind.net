@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import LicenseIcon from '@components/LicenseIcon.vue'
-import Navbar from '@components/Navbar.vue'
+import Layout from '@components/Layout/Centered.vue'
 import { fallbackLanguage, getLanguageBySlug } from '@config/language'
 import { loadLicenses } from '@/services/licenses'
 import { getLanguageFromPath, localizedRouteTarget } from '@/router/language'
@@ -41,8 +41,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <Navbar />
-  <main class="mx-auto w-full max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+  <Layout>
     <header class="space-y-3">
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
         {{ t('licenses.title') }}
@@ -82,5 +81,5 @@ onMounted(async () => {
         </li>
       </ul>
     </template>
-  </main>
+  </Layout>
 </template>
