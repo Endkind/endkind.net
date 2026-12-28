@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import Default from '@components/Layout/Default.vue'
+import DefaultLayout from '@components/Layout/Default.vue'
 import Padding from '@components/Layout/Shared/Padding.vue'
 
 defineOptions({ name: 'PaddedLayout' })
 </script>
 
 <template>
-  <Default>
+  <DefaultLayout>
     <Padding>
       <slot />
     </Padding>
-  </Default>
+  </DefaultLayout>
 </template>
