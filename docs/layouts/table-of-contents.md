@@ -14,7 +14,7 @@ The layouts do not add spacing between the page's sections; define that spacing 
 
 ## Navigation behavior
 
-On small screens, the navigation appears above the page content. From the `lg` breakpoint it becomes a sticky sidebar beside the content. The sidebar adjusts its available height to the navbar and viewport, has rounded corners on smaller screens and square corners on desktop, and is omitted when printing. The navbar is also hidden for print by the standard shell. `SectionNavigation` provides its accessible landmark name using the shared localized `common.tableOfContents` text.
+On small screens, the navigation appears above the page content. From the `lg` breakpoint it becomes a sticky sidebar beside the content. The sidebar adjusts its available height to the navbar, viewport, and visible footer, and observes layout size changes so this boundary stays current after content reflows. It has rounded corners on smaller screens and square corners on desktop, and is omitted when printing. The navbar is also hidden for print by the standard shell. `SectionNavigation` provides its accessible landmark name using the shared localized `common.tableOfContents` text.
 
 ## Configuration
 
