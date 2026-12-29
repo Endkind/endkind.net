@@ -1,0 +1,43 @@
+{
+  "title": "Imprint",
+  "navigation": {
+    "sections": "Sections"
+  },
+  "values": {
+    "countries": {
+      "DE": "Germany"
+    }
+  },
+  "links": {
+    "privacyPolicy": "Privacy Policy",
+    "licensesOverview": "licence overview",
+    "permittedUses": "permitted uses"
+  },
+  "sections": {
+    "provider": {
+      "title": "Provider and contact",
+      "contactNote": "Information about the processing of personal data when making contact can be found in the {privacyPolicy}."
+    },
+    "scope": {
+      "title": "Scope",
+      "intro": "This imprint applies to {domain} and the following additional websites:",
+      "includesSubdomains": "including all subdomains"
+    },
+    "contentLiability": {
+      "title": "Liability for content and functions",
+      "firstParagraph": "Use of the provided content, information, functions, and tools is at your own responsibility. No warranty is given as to their accuracy, completeness, timeliness, availability, or freedom from errors.",
+      "secondParagraph": "Liability for damages arising from the use or non-use of the services provided is excluded to the extent permitted by law. Mandatory statutory liability provisions remain unaffected."
+    },
+    "externalLinks": {
+      "title": "External links",
+      "body": "The content of linked external websites is not reviewed on an ongoing basis. If there are indications of unlawful, erroneous, or otherwise problematic content, the relevant links will be reviewed and removed if necessary. Such indications can be reported using the contact details provided."
+    },
+    "copyright": {
+      "title": "Copyright and usage rights",
+      "firstParagraph": "All rights to our own copyright-protected content are reserved.",
+      "secondParagraph": "Reproduction, adaptation, distribution, public communication, and any other use relevant under copyright law of this content are prohibited without prior written permission, unless explicit permission to use has been granted or the use is permitted by law.",
+      "thirdParagraph": "Furthermore, these websites use content and components provided by third parties. Their respective copyright and licence terms apply. Information about the third-party components used and the associated licences can be found in the {licensesOverview}.",
+      "permittedUsesNote": "Further information about expressly permitted uses can be found in the {permittedUses}."
+    }
+  }
+}

@@ -6,6 +6,7 @@ const route: RouteRecordRaw = {
   name: 'Example - Foo',
   component: Page,
   meta: {
+    searchable: false,
     titleKey: 'example.foo.title',
     sections: [
       { id: 'overview', titleKey: 'example.foo.overview' },

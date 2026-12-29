@@ -164,10 +164,9 @@ describe('local page search', () => {
         key === 'fixture.guideTitle' ? 'Einrichtungsanleitung' : translateFixture(key),
       ).find(({ name }) => name === 'Guide')?.title,
     ).toBe('Einrichtungsanleitung')
-    expect(
-      getSearchablePages(router, translateFixture).find(({ name }) => name === 'Example - Foo')
-        ?.title,
-    ).toBe('Foo Example')
+    expect(getSearchablePages(router, translateFixture).map(({ name }) => name)).not.toContain(
+      'Example - Foo',
+    )
 
     const guide = fixturePages.find(({ name }) => name === 'Guide')!
     expect(getDisplayName(guide, createSettings())).toBe('Guide to Setup')

@@ -1,0 +1,43 @@
+{
+  "title": "Impressum",
+  "navigation": {
+    "sections": "Abschnitte"
+  },
+  "values": {
+    "countries": {
+      "DE": "Deutschland"
+    }
+  },
+  "links": {
+    "privacyPolicy": "Datenschutzerklärung",
+    "licensesOverview": "Lizenzübersicht",
+    "permittedUses": "Nutzungserlaubnissen"
+  },
+  "sections": {
+    "provider": {
+      "title": "Anbieter und Kontakt",
+      "contactNote": "Informationen zur Verarbeitung personenbezogener Daten bei der Kontaktaufnahme finden sich in der {privacyPolicy}."
+    },
+    "scope": {
+      "title": "Geltungsbereich",
+      "intro": "Dieses Impressum gilt für {domain} sowie für folgende weitere Webseiten:",
+      "includesSubdomains": "einschließlich aller Subdomains"
+    },
+    "contentLiability": {
+      "title": "Haftung für Inhalte und Funktionen",
+      "firstParagraph": "Die Nutzung der bereitgestellten Inhalte, Informationen, Funktionen und Werkzeuge erfolgt auf eigene Verantwortung. Für deren Richtigkeit, Vollständigkeit, Aktualität, Verfügbarkeit und Fehlerfreiheit wird keine Gewähr übernommen.",
+      "secondParagraph": "Eine Haftung für Schäden, die aus der Nutzung oder Nichtnutzung der bereitgestellten Angebote entstehen, ist ausgeschlossen, soweit dies gesetzlich zulässig ist. Zwingende gesetzliche Haftungsbestimmungen bleiben unberührt."
+    },
+    "externalLinks": {
+      "title": "Externe Links",
+      "body": "Die Inhalte verlinkter externer Webseiten werden nicht fortlaufend überprüft. Bei Hinweisen auf rechtswidrige, fehlerhafte oder anderweitig problematische Inhalte werden die betreffenden Links geprüft und erforderlichenfalls entfernt. Entsprechende Hinweise können über die angegebenen Kontaktmöglichkeiten gemeldet werden."
+    },
+    "copyright": {
+      "title": "Urheberrecht und Nutzungsrechte",
+      "firstParagraph": "Alle Rechte an den eigenen urheberrechtlich geschützten Inhalten bleiben vorbehalten.",
+      "secondParagraph": "Die Vervielfältigung, Bearbeitung, Verbreitung, öffentliche Wiedergabe sowie jede sonstige urheberrechtlich relevante Nutzung dieser Inhalte sind ohne vorherige schriftliche Genehmigung untersagt, sofern keine ausdrückliche Nutzungserlaubnis vorliegt oder die Nutzung gesetzlich gestattet ist.",
+      "thirdParagraph": "Darüber hinaus werden auf diesen Webseiten Inhalte und Komponenten Dritter verwendet. Für diese gelten die jeweiligen Urheber- und Lizenzbestimmungen. Informationen zu den verwendeten Drittanbieterkomponenten und den zugehörigen Lizenzen finden sich in der {licensesOverview}.",
+      "permittedUsesNote": "Weitere Informationen zu ausdrücklich gestatteten Nutzungen finden sich in den {permittedUses}."
+    }
+  }
+}
