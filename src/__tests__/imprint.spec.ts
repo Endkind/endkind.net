@@ -55,6 +55,9 @@ describe('imprint page', () => {
       expect(wrapper.findAll('article section').map((section) => section.attributes('id'))).toEqual(
         ['provider', 'scope', 'content-liability', 'external-links', 'copyright'],
       )
+      expect(
+        wrapper.findAll('article section h2').map((heading) => heading.text().match(/^\d+/)?.[0]),
+      ).toEqual(['1', '2', '3', '4', '5'])
       expect(imprintConfig.operator).toEqual(siteOperator)
       expect(imprintConfig.operator).not.toBe(siteOperator)
       expect(wrapper.get('#provider address').text()).toContain('Alexander Vetugov')
@@ -168,7 +171,7 @@ describe('imprint page', () => {
     }
   })
 
-  it('hides the empty scope section and localizes the optional permitted-uses link', async () => {
+  it('renumbers sections when hiding the empty scope and localizes the permitted-uses link', async () => {
     imprintConfig.domains.splice(0)
     imprintConfig.permittedUsesRoute = { name: 'Licenses' }
     await loadLanguagePair(english)
@@ -185,6 +188,9 @@ describe('imprint page', () => {
 
     expect(wrapper.find('#scope').exists()).toBe(false)
     expect(wrapper.find('.table-of-contents a[href="#scope"]').exists()).toBe(false)
+    expect(
+      wrapper.findAll('article section h2').map((heading) => heading.text().match(/^\d+/)?.[0]),
+    ).toEqual(['1', '2', '3', '4'])
     expect(wrapper.findAll('#copyright a[href="/en-us/licenses"]')[1]?.text()).toBe(
       'permitted uses',
     )

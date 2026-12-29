@@ -63,6 +63,14 @@ const sectionNavigationGroups = computed<readonly SectionNavigationGroup[]>(() =
   },
 ])
 
+function getSectionNumber(sectionId: string) {
+  return (
+    sectionNavigationGroups.value
+      .flatMap((group) => group.entries)
+      .findIndex((entry) => entry.id === sectionId) + 1
+  )
+}
+
 const privacyContactTarget = computed(() =>
   localizedRouteTarget(router, { name: 'Privacy', hash: '#contact' }, currentLanguage.value),
 )
@@ -86,7 +94,7 @@ const permittedUsesTarget = computed(() =>
       <article class="imprint-content w-full space-y-10 leading-relaxed">
         <section id="provider" class="scroll-mt-24 space-y-4">
           <SectionHeading id="provider" :title="t('imprint.sections.provider.title')">
-            1. {{ t('imprint.sections.provider.title') }}
+            {{ getSectionNumber('provider') }}. {{ t('imprint.sections.provider.title') }}
           </SectionHeading>
           <address class="space-y-2 not-italic">
             <div class="flex items-start gap-3">
@@ -119,7 +127,7 @@ const permittedUsesTarget = computed(() =>
 
         <section v-if="imprintConfig.domains.length > 0" id="scope" class="scroll-mt-24 space-y-4">
           <SectionHeading id="scope" :title="t('imprint.sections.scope.title')">
-            2. {{ t('imprint.sections.scope.title') }}
+            {{ getSectionNumber('scope') }}. {{ t('imprint.sections.scope.title') }}
           </SectionHeading>
           <i18n-t keypath="imprint.sections.scope.intro" tag="p">
             <template #domain>
@@ -147,7 +155,8 @@ const permittedUsesTarget = computed(() =>
             id="content-liability"
             :title="t('imprint.sections.contentLiability.title')"
           >
-            3. {{ t('imprint.sections.contentLiability.title') }}
+            {{ getSectionNumber('content-liability') }}.
+            {{ t('imprint.sections.contentLiability.title') }}
           </SectionHeading>
           <p>{{ t('imprint.sections.contentLiability.firstParagraph') }}</p>
           <p>{{ t('imprint.sections.contentLiability.secondParagraph') }}</p>
@@ -155,14 +164,15 @@ const permittedUsesTarget = computed(() =>
 
         <section id="external-links" class="scroll-mt-24 space-y-4">
           <SectionHeading id="external-links" :title="t('imprint.sections.externalLinks.title')">
-            4. {{ t('imprint.sections.externalLinks.title') }}
+            {{ getSectionNumber('external-links') }}.
+            {{ t('imprint.sections.externalLinks.title') }}
           </SectionHeading>
           <p>{{ t('imprint.sections.externalLinks.body') }}</p>
         </section>
 
         <section id="copyright" class="scroll-mt-24 space-y-4">
           <SectionHeading id="copyright" :title="t('imprint.sections.copyright.title')">
-            5. {{ t('imprint.sections.copyright.title') }}
+            {{ getSectionNumber('copyright') }}. {{ t('imprint.sections.copyright.title') }}
           </SectionHeading>
           <p>{{ t('imprint.sections.copyright.firstParagraph') }}</p>
           <p>{{ t('imprint.sections.copyright.secondParagraph') }}</p>
