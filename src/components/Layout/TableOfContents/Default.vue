@@ -13,6 +13,7 @@ defineProps<{
 const tableOfContentsElement = ref<HTMLElement | null>(null)
 let navbarElement: HTMLElement | null = null
 let footerElement: HTMLElement | null = null
+let layoutObserver: ResizeObserver | null = null
 
 function updateTocOffset() {
   const navbarBottom = navbarElement?.getBoundingClientRect().bottom ?? 0
@@ -27,15 +28,26 @@ function updateTocOffset() {
 
 onMounted(() => {
   navbarElement = document.querySelector<HTMLElement>('.layout-default .navbar')
+  const contentElement = document.querySelector<HTMLElement>('[data-toc-content]')
   footerElement = document.querySelector<HTMLElement>('.layout-default footer')
   updateTocOffset()
   window.addEventListener('scroll', updateTocOffset, { passive: true })
   window.addEventListener('resize', updateTocOffset)
+
+  if (typeof ResizeObserver !== 'undefined') {
+    layoutObserver = new ResizeObserver(updateTocOffset)
+    for (const element of [navbarElement, contentElement, footerElement]) {
+      if (element) {
+        layoutObserver.observe(element)
+      }
+    }
+  }
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateTocOffset)
   window.removeEventListener('resize', updateTocOffset)
+  layoutObserver?.disconnect()
 })
 </script>
 

@@ -1,5 +1,5 @@
 import { defineComponent, h, type Component } from 'vue'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Centered from '@components/Layout/Centered.vue'
 import Padded from '@components/Layout/Padded.vue'
@@ -13,6 +13,10 @@ const tableOfContentsShellStub = defineComponent({
     '<div class="layout-default"><nav class="navbar" /><main><slot /></main><footer /></div>',
 })
 const sectionNavigationStub = defineComponent({ template: '<nav />' })
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 function mountLayout(component: Component, props?: Record<string, unknown>) {
   return mount(component, {
@@ -32,6 +36,23 @@ describe('page layouts', () => {
   it('updates the sticky table of contents height immediately when the footer moves', () => {
     let navbarBottom = 64
     let footerTop = window.innerHeight - 100
+    let notifyResize: (() => void) | undefined
+    const observedElements: Element[] = []
+
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          notifyResize = () => callback([], this as unknown as ResizeObserver)
+        }
+
+        observe(element: Element) {
+          observedElements.push(element)
+        }
+
+        disconnect() {}
+      },
+    )
 
     const tableOfContents = mount(TableOfContents, {
       props: { groups: [] },
@@ -44,6 +65,7 @@ describe('page layouts', () => {
       attachTo: document.body,
     })
     const navbar = tableOfContents.get('.navbar').element
+    const content = tableOfContents.get('[data-toc-content]').element
     const footer = tableOfContents.get('footer').element
 
     Object.defineProperty(navbar, 'getBoundingClientRect', {
@@ -62,8 +84,15 @@ describe('page layouts', () => {
       `--table-of-contents-height: ${window.innerHeight - 164}px`,
     )
 
-    navbarBottom = 0
+    expect(observedElements).toEqual(expect.arrayContaining([navbar, content, footer]))
+
     footerTop = window.innerHeight - 40
+    notifyResize?.()
+    expect(toc.attributes('style')).toContain(
+      `--table-of-contents-height: ${window.innerHeight - 104}px`,
+    )
+
+    navbarBottom = 0
     window.dispatchEvent(new Event('scroll'))
 
     expect(toc.attributes('style')).toContain(
