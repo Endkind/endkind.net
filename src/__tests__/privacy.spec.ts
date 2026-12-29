@@ -163,7 +163,7 @@ describe('privacy page', () => {
       expect(wrapper.get('[data-toc-document]').classes()).toContain('sm:pb-6')
       expect(wrapper.get('[data-toc-document]').classes()).toContain('lg:pb-8')
       expect(wrapper.get('.table-of-contents').classes()).toContain(
-        'lg:h-[calc(100dvh-var(--table-of-contents-offset))]',
+        'lg:h-[var(--table-of-contents-height)]',
       )
       expect(wrapper.get('.table-of-contents').classes()).toContain('lg:sticky')
       expect(wrapper.get('.table-of-contents').classes()).toContain('rounded-box')
@@ -172,18 +172,28 @@ describe('privacy page', () => {
       expect(wrapper.get('.table-of-contents').classes()).toContain('lg:mt-0')
       const toc = wrapper.get('.table-of-contents').element
       const navbar = wrapper.get('.privacy-page .navbar').element
+      const footer = wrapper.get('.privacy-page footer').element
       let navbarBottom = 64
+      const footerTop = Number.POSITIVE_INFINITY
       Object.defineProperty(navbar, 'getBoundingClientRect', {
         configurable: true,
         value: () => ({ bottom: navbarBottom }) as DOMRect,
       })
+      Object.defineProperty(footer, 'getBoundingClientRect', {
+        configurable: true,
+        value: () => ({ top: footerTop }) as DOMRect,
+      })
       window.dispatchEvent(new Event('scroll'))
       await nextTick()
-      expect(toc.getAttribute('style')).toContain('--table-of-contents-offset: 64px')
+      expect(toc.getAttribute('style')).toContain(
+        `--table-of-contents-height: ${window.innerHeight - 64}px`,
+      )
       navbarBottom = 0
       window.dispatchEvent(new Event('scroll'))
       await nextTick()
-      expect(toc.getAttribute('style')).toContain('--table-of-contents-offset: 0px')
+      expect(toc.getAttribute('style')).toContain(
+        `--table-of-contents-height: ${window.innerHeight}px`,
+      )
       expect(wrapper.find('.table-of-contents h2').exists()).toBe(false)
       expect(wrapper.get('.table-of-contents nav').attributes('aria-label')).toBe(
         i18n.global.t('common.tableOfContents'),

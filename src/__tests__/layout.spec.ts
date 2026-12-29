@@ -8,6 +8,10 @@ import TableOfContentsCentered from '@components/Layout/TableOfContents/Centered
 import TableOfContentsPadded from '@components/Layout/TableOfContents/Padded.vue'
 
 const shellStub = defineComponent({ template: '<div><slot /></div>' })
+const tableOfContentsShellStub = defineComponent({
+  template:
+    '<div class="layout-default"><nav class="navbar" /><main><slot /></main><footer /></div>',
+})
 const sectionNavigationStub = defineComponent({ template: '<nav />' })
 
 function mountLayout(component: Component, props?: Record<string, unknown>) {
@@ -25,6 +29,50 @@ function mountLayout(component: Component, props?: Record<string, unknown>) {
 }
 
 describe('page layouts', () => {
+  it('updates the sticky table of contents height immediately when the footer moves', () => {
+    let navbarBottom = 64
+    let footerTop = window.innerHeight - 100
+
+    const tableOfContents = mount(TableOfContents, {
+      props: { groups: [] },
+      global: {
+        stubs: {
+          DefaultLayout: tableOfContentsShellStub,
+          SectionNavigation: sectionNavigationStub,
+        },
+      },
+      attachTo: document.body,
+    })
+    const navbar = tableOfContents.get('.navbar').element
+    const footer = tableOfContents.get('footer').element
+
+    Object.defineProperty(navbar, 'getBoundingClientRect', {
+      configurable: true,
+      value: () => ({ bottom: navbarBottom }) as DOMRect,
+    })
+    Object.defineProperty(footer, 'getBoundingClientRect', {
+      configurable: true,
+      value: () => ({ top: footerTop }) as DOMRect,
+    })
+
+    window.dispatchEvent(new Event('scroll'))
+
+    const toc = tableOfContents.get('.table-of-contents')
+    expect(toc.attributes('style')).toContain(
+      `--table-of-contents-height: ${window.innerHeight - 164}px`,
+    )
+
+    navbarBottom = 0
+    footerTop = window.innerHeight - 40
+    window.dispatchEvent(new Event('scroll'))
+
+    expect(toc.attributes('style')).toContain(
+      `--table-of-contents-height: ${window.innerHeight - 40}px`,
+    )
+
+    tableOfContents.unmount()
+  })
+
   it('keeps the table-of-contents base unpadded and provides a separate padded variant', () => {
     const padded = mountLayout(Padded)
     const tableOfContents = mountLayout(TableOfContents, { groups: [] })
