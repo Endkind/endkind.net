@@ -99,14 +99,14 @@ describe('imprint page', () => {
               'Eine Haftung für Schäden, die aus der Nutzung oder Nichtnutzung der bereitgestellten Angebote entstehen, ist ausgeschlossen, soweit dies gesetzlich zulässig ist. Zwingende gesetzliche Haftungsbestimmungen bleiben unberührt.',
             ]
           : [
-              'Use of the provided content, information, functions, and tools is at your own responsibility. No warranty is given as to their accuracy, completeness, timeliness, availability, or freedom from errors.',
+              'You are responsible for your use of the content, information, features, and tools provided. No warranty is made as to their accuracy, completeness, timeliness, availability, or freedom from errors.',
               'Liability for damages arising from the use or non-use of the services provided is excluded to the extent permitted by law. Mandatory statutory liability provisions remain unaffected.',
             ],
       )
       expect(wrapper.get('#external-links p').text()).toBe(
         german
           ? 'Die Inhalte verlinkter externer Webseiten werden nicht fortlaufend überprüft. Bei Hinweisen auf rechtswidrige, fehlerhafte oder anderweitig problematische Inhalte werden die betreffenden Links geprüft und erforderlichenfalls entfernt. Entsprechende Hinweise können über die angegebenen Kontaktmöglichkeiten gemeldet werden.'
-          : 'The content of linked external websites is not reviewed on an ongoing basis. If there are indications of unlawful, erroneous, or otherwise problematic content, the relevant links will be reviewed and removed if necessary. Such indications can be reported using the contact details provided.',
+          : 'Content on external websites linked from this site is not monitored on an ongoing basis. If we receive reports of unlawful, inaccurate, or otherwise problematic content, we will review the relevant links and remove them if necessary. Reports can be submitted using the contact information provided.',
       )
       expect(
         wrapper
@@ -121,13 +121,13 @@ describe('imprint page', () => {
               'Darüber hinaus werden auf diesen Webseiten Inhalte und Komponenten Dritter verwendet. Für diese gelten die jeweiligen Urheber- und Lizenzbestimmungen. Informationen zu den verwendeten Drittanbieterkomponenten und den zugehörigen Lizenzen finden sich in der Lizenzübersicht.',
             ]
           : [
-              'All rights to our own copyright-protected content are reserved.',
-              'Reproduction, adaptation, distribution, public communication, and any other use relevant under copyright law of this content are prohibited without prior written permission, unless explicit permission to use has been granted or the use is permitted by law.',
-              'Furthermore, these websites use content and components provided by third parties. Their respective copyright and licence terms apply. Information about the third-party components used and the associated licences can be found in the licence overview.',
+              'All rights to our own copyrighted content are reserved.',
+              'You may not reproduce, adapt, distribute, publicly perform or display, or otherwise use this content in any way covered by copyright law without prior written permission, unless the use is expressly authorized or permitted by law.',
+              'These websites also use third-party content and components. The applicable copyright and license terms govern those materials. Information about the third-party components used and their associated licenses is available in the license overview.',
             ],
       )
       expect(wrapper.get('#copyright').get(`a[href="/${language.slug}/licenses"]`).text()).toBe(
-        language.slug === 'de-de' ? 'Lizenzübersicht' : 'licence overview',
+        language.slug === 'de-de' ? 'Lizenzübersicht' : 'license overview',
       )
       expect(wrapper.get('#copyright').text()).not.toContain('Nutzungserlaubnissen')
       expect(wrapper.text()).not.toContain('imprint.sections.')

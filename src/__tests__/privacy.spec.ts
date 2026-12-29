@@ -101,10 +101,12 @@ describe('privacy page', () => {
         /Auftragsverarbeitung|data processing agreement/i,
       )
       expect(wrapper.get('#local-storage').text()).toContain(
-        language.slug === 'de-de' ? 'keine automatische Ablaufzeit' : 'no automatic expiry',
+        language.slug === 'de-de'
+          ? 'keine automatische Ablaufzeit'
+          : 'does not expire automatically',
       )
       expect(wrapper.get('#local-storage').text()).toContain(
-        language.slug === 'de-de' ? 'gemäß § 25 Abs. 2 Nr. 2 TDDDG' : 'section 25(2) no. 2 TDDDG',
+        language.slug === 'de-de' ? 'gemäß § 25 Abs. 2 Nr. 2 TDDDG' : 'Section 25(2), No. 2 TDDDG',
       )
       expect(wrapper.get('#contact').text()).not.toMatch(/CDPA|support@endkind\.net/i)
       expect(wrapper.get('#contact').text()).toContain('180')
