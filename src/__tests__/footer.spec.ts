@@ -31,6 +31,12 @@ function createFooterRouter() {
         component: Page,
         alias: ['/de-de/privacy', '/en-us/privacy'],
       },
+      {
+        path: '/imprint',
+        name: 'Imprint',
+        component: Page,
+        alias: ['/de-de/imprint', '/en-us/imprint'],
+      },
     ],
   })
 }
@@ -71,11 +77,12 @@ describe('footer', () => {
         language.slug === 'de-de' ? ['Entdecken', 'Rechtliches'] : ['Explore', 'Legal'],
       )
       const internalLinks = wrapper.findAll('.footer nav a')
-      expect(internalLinks).toHaveLength(4)
+      expect(internalLinks).toHaveLength(5)
       expect(internalLinks.map((link) => link.attributes('href'))).toEqual([
         `/${language.slug}/`,
         `/${language.slug}/docker`,
         `/${language.slug}/licenses`,
+        `/${language.slug}/imprint`,
         `/${language.slug}/privacy`,
       ])
       const legalSectionLabel = language.slug === 'de-de' ? 'Rechtliches' : 'Legal'
@@ -107,6 +114,7 @@ describe('footer', () => {
       router.removeRoute('Docker')
       router.removeRoute('Licenses')
       router.removeRoute('Privacy')
+      router.removeRoute('Imprint')
     }
   })
 })

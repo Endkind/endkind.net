@@ -36,6 +36,7 @@ export const footerSections: readonly FooterSection[] = [
     titleKey: 'footer.sections.legal',
     links: [
       { labelKey: 'footer.links.licenses', to: { name: 'Licenses' } },
+      { labelKey: 'footer.links.imprint', to: { name: 'Imprint' } },
       { labelKey: 'footer.links.privacy', to: { name: 'Privacy' } },
     ],
   },
